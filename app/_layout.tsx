@@ -7,8 +7,21 @@ import {
 import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
+import React from 'react'
+import { Text as RNText } from 'react-native'
 import 'react-native-reanimated'
 import '../global.css'
+
+const defaultFontFamily = { fontFamily: 'Lexend-Regular' }
+// @ts-ignore: monkey-patching Text render is a known workaround
+const oldRender = RNText.render
+// @ts-ignore: monkey-patching Text render is a known workaround
+RNText.render = function (...args: any[]) {
+  const origin = oldRender.call(this, ...args)
+  return React.cloneElement(origin, {
+    style: [defaultFontFamily, origin.props.style],
+  })
+}
 
 export default function RootLayout() {
   const colorScheme = useColorScheme()

@@ -8,7 +8,6 @@ export type GradientHeaderProps = {
   subtitle?: string
   leftAction?: ReactNode
   rightAction?: ReactNode
-  gradientColors?: readonly [string, string, ...string[]]
   fontWeight?:
     | 'thin'
     | 'extraLight'
@@ -26,9 +25,21 @@ export function GradientHeader({
   subtitle,
   leftAction,
   rightAction,
-  gradientColors = ['#107E76', '#C5C773'],
   fontWeight = 'regular',
 }: GradientHeaderProps) {
+  const lexendFontMap: Record<string, string> = {
+    thin: 'Lexend-Thin',
+    extraLight: 'Lexend-ExtraLight',
+    light: 'Lexend-Light',
+    regular: 'Lexend-Regular',
+    medium: 'Lexend-Medium',
+    semibold: 'Lexend-SemiBold',
+    bold: 'Lexend-Bold',
+    extraBold: 'Lexend-ExtraBold',
+    black: 'Lexend-Black',
+  }
+  const fontFamily = lexendFontMap[fontWeight] || 'Lexend-Regular'
+
   return (
     <LinearGradient
       colors={['#107E76', '#3CBFAD', '#C5C773']}
@@ -43,13 +54,8 @@ export function GradientHeader({
         {leftAction ? <View className="mr-4">{leftAction}</View> : null}
         <SafeAreaView className=" mt-24 flex-1">
           <Text
-            className={clsx(
-              'text-white text-2xl',
-              fontWeight === 'bold' && 'font-bold',
-              fontWeight === 'semibold' && 'font-semibold',
-              fontWeight === 'medium' && 'font-medium',
-              fontWeight === 'regular' && 'font-regular',
-            )}
+            style={{ fontFamily }}
+            className={clsx('text-white text-2xl')}
             accessibilityRole="header"
           >
             {title}

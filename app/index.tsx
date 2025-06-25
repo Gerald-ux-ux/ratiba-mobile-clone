@@ -9,8 +9,10 @@ export default function Home() {
         subtitle="Welcome back, sign in to continue"
         fontWeight="bold"
       />
-      <View className="flex-1 items-center justify-center">
-        <Text>Hello</Text>
+      <View className="flex-1  items-center justify-center">
+        <Text className="">
+          Hello, world! I am using Lexend font with monkey
+        </Text>
       </View>
     </View>
   )
