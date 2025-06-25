@@ -1,4 +1,5 @@
 import { GradientHeader } from '@/components/GradientHeader'
+import { Button, ButtonText } from '@/components/ui/button'
 import { Text, View } from 'react-native'
 
 export default function Home() {
@@ -13,6 +14,9 @@ export default function Home() {
         <Text className="">
           Hello, world! I am using Lexend font with monkey
         </Text>
+        <Button size="md" variant="outline" action="primary" className="mt-4 ">
+          <ButtonText>ButtonComponent test</ButtonText>
+        </Button>
       </View>
     </View>
   )
