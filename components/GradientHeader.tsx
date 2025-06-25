@@ -1,3 +1,9 @@
+// GradientHeader component (Top bar component used across all screens on the app)
+// ----------------------
+// Renders a header with a diagonal gradient background, optional left/right actions, and a title/subtitle.
+// The title uses a dynamic font weight based on the fontWeight prop.
+
+// eslint-disable-next-line
 import clsx from 'clsx'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ReactNode } from 'react'
@@ -8,6 +14,7 @@ export type GradientHeaderProps = {
   subtitle?: string
   leftAction?: ReactNode
   rightAction?: ReactNode
+  // fontWeight controls the Lexend font variant for the title text
   fontWeight?:
     | 'thin'
     | 'extraLight'
@@ -27,6 +34,7 @@ export function GradientHeader({
   rightAction,
   fontWeight = 'regular',
 }: GradientHeaderProps) {
+  // Maps fontWeight prop to the correct Lexend font family name
   const lexendFontMap: Record<string, string> = {
     thin: 'Lexend-Thin',
     extraLight: 'Lexend-ExtraLight',
@@ -38,6 +46,7 @@ export function GradientHeader({
     extraBold: 'Lexend-ExtraBold',
     black: 'Lexend-Black',
   }
+  // Use the mapped font family, fallback to Lexend-Regular if not found
   const fontFamily = lexendFontMap[fontWeight] || 'Lexend-Regular'
 
   return (
@@ -54,6 +63,7 @@ export function GradientHeader({
         {leftAction ? <View className="mr-4">{leftAction}</View> : null}
         <SafeAreaView className=" mt-24 flex-1">
           <Text
+            // Title uses dynamic Lexend font family
             style={{ fontFamily }}
             className={clsx('text-white text-2xl')}
             accessibilityRole="header"
