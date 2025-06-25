@@ -7,6 +7,7 @@ export default function Home() {
       <GradientHeader
         title="Log in"
         subtitle="Welcome back, sign in to continue"
+        fontWeight="bold"
       />
       <View className="flex-1 items-center justify-center">
         <Text>Hello</Text>
