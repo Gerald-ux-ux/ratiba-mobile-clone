@@ -1,6 +1,5 @@
 import { GradientHeader } from '@/components/GradientHeader'
-import { Button, ButtonText } from '@/components/ui/button'
-import { Text, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 
 export default function Home() {
   return (
@@ -14,9 +13,12 @@ export default function Home() {
         <Text className="">
           Hello, world! I am using Lexend font with monkey
         </Text>
-        <Button size="md" variant="outline" action="primary" className="mt-4 ">
-          <ButtonText>ButtonComponent test</ButtonText>
-        </Button>
+        <TouchableOpacity
+          className="mt-4 px-4 py-2 border border-gray-300 rounded-lg"
+          onPress={() => console.log('Button pressed')}
+        >
+          <Text className="text-gray-700">ButtonComponent test</Text>
+        </TouchableOpacity>
       </View>
     </View>
   )
