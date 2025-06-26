@@ -1,5 +1,6 @@
 import { GradientHeader } from '@/components/GradientHeader'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/components/nativewindui/Text'
+import { TouchableOpacity, View } from 'react-native'
 
 export default function Home() {
   return (
@@ -10,7 +11,7 @@ export default function Home() {
         fontWeight="bold"
       />
       <View className="flex-1  items-center justify-center">
-        <Text className="">
+        <Text variant="callout" className="text-black">
           Hello, world! I am using Lexend font with monkey
         </Text>
         <TouchableOpacity

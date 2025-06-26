@@ -1,9 +1,5 @@
-import { useColorScheme } from '@/hooks/useColorScheme'
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from '@react-navigation/native'
+import { ThemeProvider as NavThemeProvider } from '@react-navigation/native'
+import 'expo-dev-client'
 import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -11,6 +7,16 @@ import React from 'react'
 import { Text as RNText } from 'react-native'
 import 'react-native-reanimated'
 import '../global.css'
+import {
+  useColorScheme,
+  useInitialAndroidBarSync,
+} from '../lib/ui/useColorScheme'
+import { NAV_THEME } from '../theme'
+
+export {
+  // Catch any errors thrown by the Layout component.
+  ErrorBoundary,
+} from 'expo-router'
 
 const defaultFontFamily = { fontFamily: 'Lexend-Regular' }
 // @ts-ignore: monkey-patching Text render is a known workaround
@@ -24,7 +30,9 @@ RNText.render = function (...args: any[]) {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme()
+  useInitialAndroidBarSync()
+  const { colorScheme, isDarkColorScheme } = useColorScheme()
+
   const [loaded] = useFonts({
     'Lexend-Thin': require('../assets/fonts/Lexend-Thin.ttf'),
     'Lexend-ExtraLight': require('../assets/fonts/Lexend-ExtraLight.ttf'),
@@ -43,12 +51,18 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <>
+      <StatusBar
+        key={`root-status-bar-${isDarkColorScheme ? 'light' : 'dark'}`}
+        style={isDarkColorScheme ? 'light' : 'dark'}
+      />
+
+      <NavThemeProvider value={NAV_THEME[colorScheme]}>
+        <Stack>
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="+not-found" />
+        </Stack>
+      </NavThemeProvider>
+    </>
   )
 }
