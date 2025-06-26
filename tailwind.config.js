@@ -8,38 +8,35 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        border: withOpacity('border'),
-        input: withOpacity('input'),
-        ring: withOpacity('ring'),
-        background: withOpacity('background'),
-        foreground: withOpacity('foreground'),
         primary: {
-          DEFAULT: withOpacity('primary'),
-          foreground: withOpacity('primary-foreground'),
-        },
-        secondary: {
-          DEFAULT: withOpacity('secondary'),
-          foreground: withOpacity('secondary-foreground'),
-        },
-        destructive: {
-          DEFAULT: withOpacity('destructive'),
-          foreground: withOpacity('destructive-foreground'),
-        },
-        muted: {
-          DEFAULT: withOpacity('muted'),
-          foreground: withOpacity('muted-foreground'),
+          DEFAULT: '#17937D', // teal/green for buttons and gradient
+          dark: '#12705E',
+          light: '#1DBF73',
+          foreground: '#FFFFFF', // white text on primary
         },
         accent: {
-          DEFAULT: withOpacity('accent'),
-          foreground: withOpacity('accent-foreground'),
+          DEFAULT: '#FF9100', // orange for links
+          foreground: '#FFFFFF',
         },
-        popover: {
-          DEFAULT: withOpacity('popover'),
-          foreground: withOpacity('popover-foreground'),
+        background: '#FFFFFF', // white background
+        foreground: '#222222', // dark gray/black text
+        input: '#E0E0E0', // light gray for input borders
+        border: '#E0E0E0', // light gray for borders
+        muted: '#BDBDBD', // gray for disabled buttons
+        surface: '#F7F9FA', // very light gray background
+        'secondary-text': '#6B7280', // muted gray for secondary text
+        pill: {
+          DEFAULT: '#D6F3F0', // light teal/blue for pills
+          text: '#17937D', // teal text for pills
+        },
+        destructive: {
+          DEFAULT: '#FF5252',
+          dark: '#C62828', // dark red for hover/active
+          foreground: '#FFFFFF',
         },
         card: {
-          DEFAULT: withOpacity('card'),
-          foreground: withOpacity('card-foreground'),
+          DEFAULT: '#FFFFFF',
+          foreground: '#222222',
         },
       },
       borderWidth: {

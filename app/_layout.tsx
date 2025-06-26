@@ -13,10 +13,7 @@ import {
 } from '../lib/ui/useColorScheme'
 import { NAV_THEME } from '../theme'
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router'
+export { ErrorBoundary } from 'expo-router'
 
 const defaultFontFamily = { fontFamily: 'Lexend-Regular' }
 // @ts-ignore: monkey-patching Text render is a known workaround
