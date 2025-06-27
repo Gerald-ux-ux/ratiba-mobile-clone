@@ -2,8 +2,8 @@ import { GradientHeader } from '@/components/GradientHeader'
 import { Button } from '@/components/nativewindui/button'
 import { Input } from '@/components/nativewindui/input'
 import { Text } from '@/components/nativewindui/Text'
-import { View } from 'react-native'
-import { OtpInput } from 'react-native-otp-entry'
+import { OtpInput } from '@/components/ui/otp-input'
+import { TouchableOpacity, View } from 'react-native'
 
 export default function Home() {
   return (
@@ -24,11 +24,11 @@ export default function Home() {
           onChangeText={() => {}}
           className="w-full"
         />
-        <OtpInput
-          numberOfDigits={6}
-          onTextChange={(text) => console.log(text)}
-          focusColor="red"
-        />
+        <OtpInput label="OTP" />
+
+        <TouchableOpacity className="flex-1 items-end">
+          <Text className="text-sm text-primary">Forgot password?</Text>
+        </TouchableOpacity>
       </View>
     </View>
   )
