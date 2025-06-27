@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { Platform, Pressable, PressableProps, View, ViewStyle } from 'react-native';
 
-import { TextClassContext } from '@/components/components/nativewindui/Text';
+import { TextClassContext } from '@/components/nativewindui/Text';
 import { useColorScheme } from '@/lib/ui/useColorScheme';
 import { cn } from '@/lib/utils';
 import { COLORS } from '@/theme/colors';
