@@ -20,7 +20,7 @@ const buttonVariants = cva('flex-row items-center justify-center gap-2', {
     size: {
       none: '',
       sm: 'py-1 px-2.5 rounded-full',
-      md: 'ios:rounded-lg py-2 ios:py-1.5 ios:px-3.5 px-5 rounded-full',
+      md: 'ios:rounded-md py-2 ios:py-1.5 ios:px-3.5 px-5 rounded-full',
       lg: 'py-2.5 px-5 ios:py-2 rounded-xl gap-2',
       icon: 'ios:rounded-lg h-10 w-10 rounded-full',
     },
@@ -119,7 +119,7 @@ const Root = Platform.OS === 'android' ? View : Slot.Pressable;
 
 const Button = React.forwardRef<React.ElementRef<typeof Pressable>, ButtonProps>(
   (
-    { className, variant = 'primary', size, style = BORDER_CURVE, androidRootClassName, ...props },
+    { className, variant = 'primary', size, style = BORDER_CURVE, androidRootClassName, disabled, ...props },
     ref
   ) => {
     const { colorScheme } = useColorScheme();
@@ -136,12 +136,13 @@ const Button = React.forwardRef<React.ElementRef<typeof Pressable>, ButtonProps>
           })}>
           <Pressable
             className={cn(
-              props.disabled && 'opacity-50',
-              buttonVariants({ variant, size, className })
+              buttonVariants({ variant, size, className }),
+              disabled && 'bg-muted text-white'
             )}
             ref={ref}
             style={style}
             android_ripple={ANDROID_RIPPLE[colorScheme][variant]}
+            disabled={disabled}
             {...props}
           />
         </Root>
