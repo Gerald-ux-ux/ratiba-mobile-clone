@@ -57,6 +57,8 @@ export default function RootLayout() {
       <NavThemeProvider value={NAV_THEME[colorScheme]}>
         <Stack>
           <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+
           <Stack.Screen name="+not-found" />
         </Stack>
       </NavThemeProvider>

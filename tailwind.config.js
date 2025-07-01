@@ -14,6 +14,12 @@ module.exports = {
           light: '#1DBF73',
           foreground: '#FFFFFF', // white text on primary
         },
+        secondary: {
+          DEFAULT: '#CBCBCB',
+          dark: '#A6A6A6',
+          light: '#CBCBCB',
+          foreground: '#FFFFFF',
+        },
         accent: {
           DEFAULT: '#FF9100', // orange for links
           foreground: '#FFFFFF',
@@ -34,6 +40,7 @@ module.exports = {
           dark: '#C62828', // dark red for hover/active
           foreground: '#FFFFFF',
         },
+        link: '#D77401',
         card: {
           DEFAULT: '#FFFFFF',
           foreground: '#222222',

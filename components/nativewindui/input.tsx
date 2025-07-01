@@ -1,9 +1,10 @@
 import { cn } from '@/lib/utils'
+import * as React from 'react'
 import {
-  KeyboardAvoidingView,
   KeyboardTypeOptions,
   Text,
   TextInput,
+  TextInputProps,
 } from 'react-native'
 
 export function Input({
@@ -12,25 +13,37 @@ export function Input({
   label,
   keyboardType,
   className,
+  value,
+  secureTextEntry,
+  ...props
 }: {
   placeholder?: string
   onChangeText?: (text: string) => void
   label?: string
   keyboardType?: KeyboardTypeOptions
   className?: string
-}) {
+  value?: string
+  secureTextEntry?: boolean
+} & Omit<
+  TextInputProps,
+  'onChangeText' | 'placeholder' | 'keyboardType' | 'value' | 'secureTextEntry'
+>) {
   return (
-    <KeyboardAvoidingView behavior="padding" className="w-full">
+    <>
       {label && <Text className="text-sm text-gray-500 mb-2 ">{label}</Text>}
       <TextInput
         placeholder={placeholder}
         keyboardType={keyboardType}
         onChangeText={onChangeText}
+        value={value}
+        secureTextEntry={secureTextEntry}
+        placeholderTextColor="#CFCFCF"
         className={cn(
           'flex-col border border-gray-300 rounded-md p-2 w-full',
           className,
         )}
+        {...props}
       />
-    </KeyboardAvoidingView>
+    </>
   )
 }

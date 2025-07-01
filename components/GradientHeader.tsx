@@ -10,7 +10,7 @@ import { ReactNode } from 'react'
 import { SafeAreaView, Text, View } from 'react-native'
 
 export type GradientHeaderProps = {
-  title: string
+  title?: string
   subtitle?: string
   leftAction?: ReactNode
   rightAction?: ReactNode
@@ -59,16 +59,16 @@ export function GradientHeader({
       accessibilityRole="header"
       accessibilityLabel={title}
     >
-      <View className="flex-row  px-4 py-8 items-start">
+      <View className={clsx('flex-row  px-4 items-start', title ? 'py-8' : '')}>
         {leftAction ? <View className="mr-4">{leftAction}</View> : null}
-        <SafeAreaView className=" mt-24 flex-1">
+        <SafeAreaView className={clsx('flex-1', title ? 'py-8 mt-24' : '')}>
           <Text
             // Title uses dynamic Lexend font family
             style={{ fontFamily }}
             className={clsx('text-white text-2xl')}
             accessibilityRole="header"
           >
-            {title}
+            {title ? title : null}
           </Text>
           {subtitle ? (
             <Text
