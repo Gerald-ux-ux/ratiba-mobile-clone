@@ -1,11 +1,11 @@
-import { cn } from '@/lib/utils'
-import * as React from 'react'
+import { cn } from "@/lib/utils";
+import * as React from "react";
 import {
   KeyboardTypeOptions,
   Text,
   TextInput,
   TextInputProps,
-} from 'react-native'
+} from "react-native";
 
 export function Input({
   placeholder,
@@ -17,16 +17,16 @@ export function Input({
   secureTextEntry,
   ...props
 }: {
-  placeholder?: string
-  onChangeText?: (text: string) => void
-  label?: string
-  keyboardType?: KeyboardTypeOptions
-  className?: string
-  value?: string
-  secureTextEntry?: boolean
+  placeholder?: string;
+  onChangeText?: (text: string) => void;
+  label?: string;
+  keyboardType?: KeyboardTypeOptions;
+  className?: string;
+  value?: string;
+  secureTextEntry?: boolean;
 } & Omit<
   TextInputProps,
-  'onChangeText' | 'placeholder' | 'keyboardType' | 'value' | 'secureTextEntry'
+  "onChangeText" | "placeholder" | "keyboardType" | "value" | "secureTextEntry"
 >) {
   return (
     <>
@@ -39,11 +39,11 @@ export function Input({
         secureTextEntry={secureTextEntry}
         placeholderTextColor="#CFCFCF"
         className={cn(
-          'flex-col border border-gray-300 rounded-md p-2 w-full',
-          className,
+          "flex-col border border-[#A3A3A3] rounded-[4px] p-2 w-full",
+          className
         )}
         {...props}
       />
     </>
-  )
+  );
 }

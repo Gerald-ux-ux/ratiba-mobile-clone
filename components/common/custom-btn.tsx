@@ -1,18 +1,18 @@
-import { cn } from '@/lib/utils'
-import React from 'react'
-import { Button } from '../nativewindui/button'
-import { Text } from '../nativewindui/Text'
+import { cn } from "@/lib/utils";
+import React from "react";
+import { Button } from "../nativewindui/button";
+import { Text } from "../nativewindui/Text";
 
 export default function CustomBtn({
-  variant = 'primary',
+  variant = "primary",
   children,
   disabled,
   onPress,
 }: {
-  variant?: 'primary' | 'secondary' | 'tonal' | 'plain'
-  children: React.ReactNode
-  disabled?: boolean
-  onPress?: () => void
+  variant?: "primary" | "secondary" | "tonal" | "plain";
+  children: React.ReactNode;
+  disabled?: boolean;
+  onPress?: () => void;
 }) {
   return (
     <Button
@@ -20,14 +20,14 @@ export default function CustomBtn({
       disabled={disabled}
       onPress={onPress}
       className={cn(
-        'w-full mt-6 ',
-        variant === 'primary',
-        variant === 'secondary',
-        variant === 'tonal',
-        variant === 'plain',
+        "w-full",
+        variant === "primary",
+        variant === "secondary",
+        variant === "tonal",
+        variant === "plain"
       )}
     >
       <Text variant="body">{children}</Text>
     </Button>
-  )
+  );
 }
