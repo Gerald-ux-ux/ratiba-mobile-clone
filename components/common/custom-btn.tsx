@@ -20,7 +20,7 @@ export default function CustomBtn({
       disabled={disabled}
       onPress={onPress}
       className={cn(
-        'w-full mt-6 rounded-sm',
+        'w-full mt-6 ',
         variant === 'primary',
         variant === 'secondary',
         variant === 'tonal',
