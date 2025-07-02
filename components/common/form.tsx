@@ -21,7 +21,11 @@ const Slot = React.forwardRef<View, React.ComponentProps<typeof View>>(
         ref,
       } as any);
     }
-    return <View ref={ref} {...props}>{children}</View>;
+    return (
+      <View ref={ref} {...props}>
+        {children}
+      </View>
+    );
   }
 );
 
@@ -31,18 +35,18 @@ const Form = FormProvider;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 > = {
   name: TName;
 };
 
 const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue,
+  {} as FormFieldContextValue
 );
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 >({
   ...props
 }: ControllerProps<TFieldValues, TName>) => {
@@ -81,7 +85,7 @@ type FormItemContextValue = {
 };
 
 const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue,
+  {} as FormItemContextValue
 );
 
 function FormItem({ className, ...props }: React.ComponentProps<typeof View>) {
@@ -89,24 +93,18 @@ function FormItem({ className, ...props }: React.ComponentProps<typeof View>) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <View
-        className={cn("gap-2", className)}
-        {...props}
-      />
+      <View className={cn("gap-2", className)} {...props} />
     </FormItemContext.Provider>
   );
 }
 
-function FormLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof Text>) {
+function FormLabel({ className, ...props }: React.ComponentProps<typeof Text>) {
   const { error, formItemId } = useFormField();
 
   return (
     <Text
       className={cn(
-        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-secondary-text",
         error && "text-red-500",
         className
       )}
@@ -128,7 +126,10 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   );
 }
 
-function FormDescription({ className, ...props }: React.ComponentProps<typeof Text>) {
+function FormDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof Text>) {
   const { formDescriptionId } = useFormField();
 
   return (
@@ -140,7 +141,10 @@ function FormDescription({ className, ...props }: React.ComponentProps<typeof Te
   );
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<typeof Text>) {
+function FormMessage({
+  className,
+  ...props
+}: React.ComponentProps<typeof Text>) {
   const { error, formMessageId } = useFormField();
   const body = error ? String(error?.message ?? "") : props.children;
 
@@ -167,6 +171,5 @@ export {
   FormItem,
   FormLabel,
   FormMessage,
-  useFormField
+  useFormField,
 };
-

@@ -19,6 +19,7 @@ module.exports = {
           dark: '#A6A6A6',
           light: '#CBCBCB',
           foreground: '#FFFFFF',
+          text: '#666666'
         },
         accent: {
           DEFAULT: '#FF9100', // orange for links
