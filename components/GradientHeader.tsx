@@ -61,7 +61,12 @@ export function GradientHeader({
     >
       <View className={clsx('flex-row  px-4 items-start', title ? 'py-8' : '')}>
         {leftAction ? <View className="mr-4">{leftAction}</View> : null}
-        <SafeAreaView className={clsx('flex-1', title ? 'py-8 mt-24' : '')}>
+        <SafeAreaView
+          className={clsx(
+            'flex-1',
+            title ? 'py-8 ios:mt-20 android:mt-8' : 'android:mt-16',
+          )}
+        >
           <Text
             // Title uses dynamic Lexend font family
             style={{ fontFamily }}
