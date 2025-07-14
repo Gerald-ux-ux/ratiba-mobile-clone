@@ -1,11 +1,13 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import * as React from 'react'
-import { useForm } from 'react-hook-form'
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
-import { z } from 'zod'
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as React from "react";
+import { useForm } from "react-hook-form";
+import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import { z } from "zod";
 
-import { Link, router } from 'expo-router'
-import CustomBtn from '../common/custom-btn'
+import { forgotPassword } from "@/actions/auth/actions";
+import { Link } from "expo-router";
+import { useNotifications } from "react-native-notificated";
+import CustomBtn from "../common/custom-btn";
 import {
   Form,
   FormControl,
@@ -13,38 +15,57 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '../common/form'
-import { Input } from '../nativewindui/input'
-import { Text } from '../nativewindui/Text'
+} from "../common/form";
+import { Input } from "../nativewindui/input";
+import { Text } from "../nativewindui/Text";
 
 const formSchema = z.object({
   email: z.string().email({
-    message: 'Please enter a valid email address.',
+    message: "Please enter a valid email address.",
   }),
-})
+});
 
-type FormData = z.infer<typeof formSchema>
+type FormData = z.infer<typeof formSchema>;
 
 export function ForgotPassword() {
+  const { notify } = useNotifications();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
+      email: "",
     },
-  })
+  });
 
   function handleSubmit(values: FormData) {
-    console.log('Form submitted:', values)
-    setTimeout(() => {
-      router.push('/reset-success' as any)
-    }, 2000)
+    console.log("Form submitted:", values);
+    forgotPassword(values.email)
+      .then((res) => {
+        console.log(res);
+        notify("success", {
+          params: {
+            title: "Password reset email sent",
+            description: "Please check your email for a password reset link",
+          },
+        });
+      })
+      .catch(() => {
+        notify("error", {
+          params: {
+            title: "You cannot reset your password",
+            description: "Please contact support",
+          },
+        });
+      });
+    // setTimeout(() => {
+    //   router.push("/reset-success" as any);
+    // }, 2000);
   }
 
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
     >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
@@ -65,6 +86,8 @@ export function ForgotPassword() {
                         onChangeText={field.onChange}
                         value={field.value}
                         keyboardType="email-address"
+                        autoCapitalize="none"
+                        textContentType="emailAddress"
                       />
                     </FormControl>
                     <FormMessage />
@@ -80,7 +103,7 @@ export function ForgotPassword() {
                 Continue
               </CustomBtn>
 
-              <Link href={'/' as any} asChild>
+              <Link href={"/login"} asChild>
                 <Text className="text-center font-semibold text-sm text-link">
                   Back to login
                 </Text>
@@ -90,5 +113,5 @@ export function ForgotPassword() {
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
-  )
+  );
 }

@@ -1,11 +1,11 @@
-import { GradientHeader } from '@/components/GradientHeader'
-import { Ionicons } from '@expo/vector-icons'
-import { useRouter } from 'expo-router'
-import React from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { GradientHeader } from "@/components/GradientHeader";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React from "react";
+import { Pressable, Text, View } from "react-native";
 
 export default function ResetSuccess() {
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <View className="flex-1 bg-white">
@@ -27,7 +27,7 @@ export default function ResetSuccess() {
 
         <Pressable
           className="bg-primary rounded-md py-3 px-8  items-center"
-          onPress={() => router.replace('/')}
+          onPress={() => router.replace("/login")}
         >
           <Text className="text-white font-semibold text-base">
             Continue to log in
@@ -35,5 +35,5 @@ export default function ResetSuccess() {
         </Pressable>
       </View>
     </View>
-  )
+  );
 }

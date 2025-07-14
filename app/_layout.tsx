@@ -1,11 +1,15 @@
 import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "expo-dev-client";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React from "react";
 import { Text as RNText } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { createNotifications } from "react-native-notificated";
 import "react-native-reanimated";
+import AuthProvider, { useAuth } from "../context/AuthContext";
 import "../global.css";
 import {
   useColorScheme,
@@ -25,6 +29,27 @@ RNText.render = function (...args: any[]) {
     style: [defaultFontFamily, origin.props.style],
   });
 };
+
+const Screens = () => {
+  const { isLoggedIn } = useAuth();
+
+  return (
+    <Stack>
+      <Stack.Protected guard={isLoggedIn}>
+        <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!isLoggedIn}>
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+      </Stack.Protected>
+
+      {/* <Stack.Screen name="+not-found" /> */}
+    </Stack>
+  );
+};
+
+const { NotificationsProvider } = createNotifications();
 
 export default function RootLayout() {
   useInitialAndroidBarSync();
@@ -47,22 +72,25 @@ export default function RootLayout() {
     return null;
   }
 
+  const queryClient = new QueryClient();
+
   return (
     <>
-      <StatusBar
-        key={`root-status-bar-${isDarkColorScheme ? "light" : "dark"}`}
-        style={isDarkColorScheme ? "light" : "dark"}
-      />
-
-      <NavThemeProvider value={NAV_THEME[colorScheme]}>
-        <Stack>
-          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-
-          <Stack.Screen name="index" options={{ headerShown: false }} />
-
-          <Stack.Screen name="+not-found" />
-        </Stack>
-      </NavThemeProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <NotificationsProvider>
+          <StatusBar
+            key={`root-status-bar-${isDarkColorScheme ? "light" : "dark"}`}
+            style={isDarkColorScheme ? "light" : "dark"}
+          />
+          <NavThemeProvider value={NAV_THEME[colorScheme]}>
+            <QueryClientProvider client={queryClient}>
+              <AuthProvider>
+                <Screens />
+              </AuthProvider>
+            </QueryClientProvider>
+          </NavThemeProvider>
+        </NotificationsProvider>
+      </GestureHandlerRootView>
     </>
   );
 }
