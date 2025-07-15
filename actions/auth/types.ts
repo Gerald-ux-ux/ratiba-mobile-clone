@@ -34,3 +34,13 @@ export interface ResetPasswordRequest {
   confirm_password: string;
   token: string;
 }
+
+export interface LoginUserData {
+  access_token: string;
+  token_type: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone_number: string;
+  role: string;
+}

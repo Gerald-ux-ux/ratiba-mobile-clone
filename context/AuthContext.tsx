@@ -1,5 +1,5 @@
 import { login, register } from "@/actions/auth/actions";
-import { RegisterRequest } from "@/actions/auth/types";
+import { LoginUserData, RegisterRequest } from "@/actions/auth/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import React, {
@@ -11,14 +11,8 @@ import React, {
 } from "react";
 import { useNotifications } from "react-native-notificated";
 
-type User = {
-  id: string;
-  email: string;
-  name: string;
-};
-
 type AuthContextProps = {
-  user: User | null;
+  user: LoginUserData | null;
   isLoading: boolean;
   error: string | null;
   doLogin: (email: string, password: string) => Promise<void>;
@@ -43,7 +37,7 @@ export const useAuth = () => {
 };
 
 const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<LoginUserData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
@@ -53,6 +47,10 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     const getAccessToken = async () => {
       const token = await AsyncStorage.getItem("access_token");
       setAccessToken(token);
+      const user = await AsyncStorage.getItem("user");
+      if (user) {
+        setUser(JSON.parse(user));
+      }
     };
     getAccessToken();
   }, []);
@@ -63,11 +61,11 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       const response = await login({ email, password });
       console.log("response", response.data);
       if (response.status === 200) {
-        console.log(response);
-        const d = response.data as unknown as { access_token: string };
-        console.log("d", d);
+        const d = response.data.data as unknown as LoginUserData;
         await AsyncStorage.setItem("access_token", d.access_token);
+        await AsyncStorage.setItem("user", JSON.stringify(d));
         setAccessToken(d.access_token);
+        setUser(d);
       }
     } catch (error) {
       // setError(error.message);

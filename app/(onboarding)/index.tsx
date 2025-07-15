@@ -4,10 +4,10 @@ import React from "react";
 import { Text, View } from "react-native";
 
 const Onboarding = () => {
-  const { doLogout } = useAuth();
+  const { doLogout, user } = useAuth();
   return (
     <View className="flex-1 items-center justify-center">
-      <Text>I am logged in, onboarding screen</Text>
+      <Text>Welcome {user?.first_name}</Text>
       <CustomBtn variant="secondary" onPress={() => doLogout()}>
         Logout
       </CustomBtn>
