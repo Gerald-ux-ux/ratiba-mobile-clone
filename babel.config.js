@@ -19,6 +19,8 @@ module.exports = function (api) {
           },
         },
       ],
+      // caution: this plugin must be the last one
+      'react-native-reanimated/plugin',
     ],
   }
 }

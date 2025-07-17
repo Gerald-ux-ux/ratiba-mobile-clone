@@ -11,8 +11,8 @@ const BASE_API_URL = process.env.EXPO_PUBLIC_API_URL || ''
 
 const DEFAULT_TIMEOUT = 30000
 
-const TOKEN_KEY = '@auth_token'
-
+const TOKEN_KEY = 'access_token'
+console.log('BASE_API_URL', BASE_API_URL)
 //Type res 
 interface ApiResponse<T = unknown> {
   data: T
@@ -92,7 +92,7 @@ export async function POST<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.post(url, data, config)
-  console.log('response', response)
+  // console.log('response', response)
   return {
     data: response.data,
     status: response.status,

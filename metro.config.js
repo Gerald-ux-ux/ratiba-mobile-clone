@@ -1,5 +1,6 @@
 const { getDefaultConfig } = require('expo/metro-config')
 const { withNativeWind } = require('nativewind/metro')
+// const { withReanimatedMetroConfig } = require('react-native-reanimated/metro-config')
 
 const config = getDefaultConfig(__dirname)
 

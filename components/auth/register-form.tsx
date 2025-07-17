@@ -1,5 +1,7 @@
+import { RegisterRequest } from "@/actions/auth/types";
 import CustomBtn from "@/components/common/custom-btn";
 import { Input } from "@/components/nativewindui/input";
+import { useAuth } from "@/context/AuthContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Checkbox } from "expo-checkbox";
 import { Link } from "expo-router";
@@ -38,16 +40,34 @@ const formSchema = z
 type FormData = z.infer<typeof formSchema>;
 
 export default function RegisterForm() {
+  const { doRegister, isLoading } = useAuth();
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
       password: "",
+      confirmPassword: "",
+      firstName: "",
+      lastName: "",
+      phone: "",
+      terms: false,
     },
   });
 
   function onSubmit(data: FormData) {
-    console.log("logging in");
+    console.log("registering", data);
+    const item: RegisterRequest = {
+      first_name: data.firstName,
+      last_name: data.lastName,
+      email: data.email,
+      phone_number: data.phone,
+      password: data.password,
+      confirmed_password: data.confirmPassword,
+      role: "user",
+      is_active: true,
+    };
+    doRegister(item);
   }
 
   console.log(form.formState);
@@ -83,6 +103,7 @@ export default function RegisterForm() {
                   placeholder="Enter your last name"
                   onChangeText={field.onChange}
                   value={field.value}
+                  autoCapitalize="words"
                 />
               </FormControl>
               <FormMessage />
@@ -102,6 +123,8 @@ export default function RegisterForm() {
                   onChangeText={field.onChange}
                   value={field.value}
                   keyboardType="email-address"
+                  autoCapitalize="none"
+                  textContentType="emailAddress"
                 />
               </FormControl>
               <FormMessage />
@@ -121,6 +144,8 @@ export default function RegisterForm() {
                   onChangeText={field.onChange}
                   value={field.value}
                   keyboardType="phone-pad"
+                  autoCapitalize="none"
+                  textContentType="telephoneNumber"
                 />
               </FormControl>
               <FormMessage />
@@ -140,6 +165,8 @@ export default function RegisterForm() {
                   onChangeText={field.onChange}
                   value={field.value}
                   secureTextEntry={true}
+                  autoCapitalize="none"
+                  textContentType="password"
                 />
               </FormControl>
               <FormMessage />
@@ -158,6 +185,8 @@ export default function RegisterForm() {
                   onChangeText={field.onChange}
                   value={field.value}
                   secureTextEntry={true}
+                  autoCapitalize="none"
+                  textContentType="password"
                 />
               </FormControl>
               <FormMessage />
@@ -193,9 +222,9 @@ export default function RegisterForm() {
         <CustomBtn
           variant="primary"
           onPress={form.handleSubmit(onSubmit)}
-          disabled={!form.formState.isValid}
+          disabled={!form.formState.isValid || isLoading}
         >
-          Create account
+          {isLoading ? "Creating account..." : "Create account"}
         </CustomBtn>
 
         <Link href={"/login"} asChild>
