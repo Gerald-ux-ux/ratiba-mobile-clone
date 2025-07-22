@@ -84,7 +84,7 @@ export function GradientHeader({
             </Text>
           ) : null}
         </SafeAreaView>
-        {rightAction ? <View className="ml-4">{rightAction}</View> : null}
+        {rightAction ? <View className="ml-4 mt-8">{rightAction}</View> : null}
       </View>
     </LinearGradient>
   );

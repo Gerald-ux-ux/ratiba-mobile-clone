@@ -12,7 +12,7 @@ const BASE_API_URL = process.env.EXPO_PUBLIC_API_URL || ''
 const DEFAULT_TIMEOUT = 30000
 
 const TOKEN_KEY = 'access_token'
-console.log('BASE_API_URL', BASE_API_URL)
+console.log('BASE_API_URL', process.env.EXPO_GOOGLE_MAPS_API_KEY)
 //Type res 
 interface ApiResponse<T = unknown> {
   data: T
