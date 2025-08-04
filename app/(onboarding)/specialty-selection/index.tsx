@@ -1,56 +1,56 @@
-import CloseIcon from '@/components/icons/CloseIcon';
-import { Button } from '@/components/nativewindui/button';
-import { Input } from '@/components/nativewindui/input';
-import { Text } from '@/components/nativewindui/Text';
-import { useIndustryStore } from '@/store/industry';
-import { useOnboardingStore } from '@/store/onboarding';
-import { router } from 'expo-router';
-import React, { useMemo, useState } from 'react';
-import { FlatList, Pressable, SafeAreaView, View } from 'react-native';
-import { MagnifyingGlassIcon } from 'react-native-heroicons/outline';
+import CloseIcon from '@/components/icons/CloseIcon'
+import { Button } from '@/components/nativewindui/button'
+import { Input } from '@/components/nativewindui/input'
+import { Text } from '@/components/nativewindui/Text'
+import { useIndustryStore } from '@/store/industry'
+import { useOnboardingStore } from '@/store/onboarding'
+import { router } from 'expo-router'
+import React, { useMemo, useState } from 'react'
+import { FlatList, Pressable, SafeAreaView, View } from 'react-native'
+import { MagnifyingGlassIcon } from 'react-native-heroicons/outline'
 
 const SpecialtySelection = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSpecialty, setSelectedSpecialty] = useState('');
-  const { specialties } = useIndustryStore();
-  const { updateIndustrySelectionField } = useOnboardingStore();
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedSpecialty, setSelectedSpecialty] = useState('')
+  const { specialties } = useIndustryStore()
+  const { updateIndustrySelectionField } = useOnboardingStore()
 
   // Filter specialties based on search query
   const filteredSpecialties = useMemo(() => {
-    if (!searchQuery.trim()) return specialties;
-    return specialties.filter(specialty =>
-      specialty.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [specialties, searchQuery]);
+    if (!searchQuery.trim()) return specialties
+    return specialties.filter((specialty) =>
+      specialty.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    )
+  }, [specialties, searchQuery])
 
   // Group specialties by first letter
   const groupedSpecialties = useMemo(() => {
-    const groups: { [key: string]: typeof specialties } = {};
-    filteredSpecialties.forEach(specialty => {
-      const firstLetter = specialty.name.charAt(0).toUpperCase();
+    const groups: { [key: string]: typeof specialties } = {}
+    filteredSpecialties.forEach((specialty) => {
+      const firstLetter = specialty.name.charAt(0).toUpperCase()
       if (!groups[firstLetter]) {
-        groups[firstLetter] = [];
+        groups[firstLetter] = []
       }
-      groups[firstLetter].push(specialty);
-    });
-    return groups;
-  }, [filteredSpecialties]);
+      groups[firstLetter].push(specialty)
+    })
+    return groups
+  }, [filteredSpecialties])
 
-  const handleSpecialtySelect = (specialty: (typeof specialties)[0]) => {
-    setSelectedSpecialty(specialty.id);
+  const handleSpecialtySelect = (specialty: typeof specialties[0]) => {
+    setSelectedSpecialty(specialty.id)
     updateIndustrySelectionField('specialty', {
       name: specialty.name,
       id: specialty.id,
-    });
-  };
+    })
+  }
 
   const handleSave = () => {
     if (selectedSpecialty) {
-      router.back();
+      router.back()
     }
-  };
+  }
 
-  const renderSpecialtyItem = ({ item }: { item: (typeof specialties)[0] }) => (
+  const renderSpecialtyItem = ({ item }: { item: typeof specialties[0] }) => (
     <Pressable
       className="flex-row items-center justify-between py-4 px-6 border-b border-gray-100"
       onPress={() => handleSpecialtySelect(item)}
@@ -68,22 +68,21 @@ const SpecialtySelection = () => {
         )}
       </View>
     </Pressable>
-  );
+  )
 
   const renderSectionHeader = ({ section }: { section: { title: string } }) => (
     <View className="bg-gray-50 px-6 py-3">
       <Text className="text-gray-600 font-bold text-lg">{section.title}</Text>
     </View>
-  );
+  )
 
-  const sections = Object.keys(groupedSpecialties).map(letter => ({
+  const sections = Object.keys(groupedSpecialties).map((letter) => ({
     title: letter,
     data: groupedSpecialties[letter],
-  }));
+  }))
 
   return (
     <SafeAreaView className="flex-1  bg-white">
-      {/* Minimal header - just title and X */}
       <View className="flex flex-row justify-between items-center px-4">
         <Text fontWeight="Bold" className="text-xl p-4">
           Add speciality
@@ -97,7 +96,6 @@ const SpecialtySelection = () => {
       </View>
 
       <View className="flex-1 mt-4 px-4">
-        {/* Search Input with proper heroicon */}
         <View className="mb-4">
           <View className="relative">
             <View className="absolute left-3 top-3 z-10">
@@ -112,24 +110,22 @@ const SpecialtySelection = () => {
           </View>
         </View>
 
-        {/* Specialties List */}
         <FlatList
           data={sections}
           renderItem={({ item: section }) => (
             <View key={section.title}>
               {renderSectionHeader({ section })}
-              {section.data.map(specialty => (
+              {section.data.map((specialty) => (
                 <View key={specialty.id}>
                   {renderSpecialtyItem({ item: specialty })}
                 </View>
               ))}
             </View>
           )}
-          keyExtractor={section => section.title}
+          keyExtractor={(section) => section.title}
           showsVerticalScrollIndicator={false}
         />
 
-        {/* Save Button - grayed out when no selection */}
         <View className="mt-6 mb-2 px-2">
           <Button
             className={`w-full rounded-lg py-4 ${
@@ -149,7 +145,7 @@ const SpecialtySelection = () => {
         </View>
       </View>
     </SafeAreaView>
-  );
-};
+  )
+}
 
-export default SpecialtySelection;
+export default SpecialtySelection
