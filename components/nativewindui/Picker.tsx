@@ -1,11 +1,11 @@
-import { Picker as RNPicker } from "@react-native-picker/picker";
-import { View } from "react-native";
+import { Picker as RNPicker } from '@react-native-picker/picker';
+import { View } from 'react-native';
 
-import { useColorScheme } from "@/lib/ui/useColorScheme";
-import { cn } from "@/lib/utils";
+import { useColorScheme } from '@/lib/ui/useColorScheme';
+import { cn } from '@/lib/utils';
 
 export function Picker<T>({
-  mode = "dropdown",
+  mode = 'dropdown',
   style,
   dropdownIconColor,
   dropdownIconRippleColor,
@@ -16,7 +16,7 @@ export function Picker<T>({
   return (
     <View
       className={cn(
-        "ios:shadow-sm ios:shadow-black/5 border-background bg-background rounded-md border",
+        'ios:shadow-sm ios:shadow-black/5 border-background bg-background rounded-md border',
         className
       )}
     >

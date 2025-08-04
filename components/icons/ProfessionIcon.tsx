@@ -1,4 +1,4 @@
-import { Path, Svg } from "react-native-svg";
+import { Path, Svg } from 'react-native-svg';
 
 export function ProfessionIcon() {
   return (

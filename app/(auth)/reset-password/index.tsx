@@ -1,6 +1,6 @@
-import { GradientHeader } from '@/components/GradientHeader'
-import ResetPassword from '@/components/auth/reset-password'
-import { View } from 'react-native'
+import { GradientHeader } from '@/components/GradientHeader';
+import ResetPassword from '@/components/auth/reset-password';
+import { View } from 'react-native';
 
 export default function index() {
   return (
@@ -14,5 +14,5 @@ export default function index() {
         <ResetPassword />
       </View>
     </View>
-  )
+  );
 }

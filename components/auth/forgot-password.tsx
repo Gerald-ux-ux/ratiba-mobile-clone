@@ -1,13 +1,13 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as React from "react";
-import { useForm } from "react-hook-form";
-import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
-import { z } from "zod";
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { z } from 'zod';
 
-import { forgotPassword } from "@/actions/auth/actions";
-import { Link } from "expo-router";
-import { useNotifications } from "react-native-notificated";
-import CustomBtn from "../common/custom-btn";
+import { forgotPassword } from '@/actions/auth/actions';
+import { Link } from 'expo-router';
+import { useNotifications } from 'react-native-notificated';
+import CustomBtn from '../common/custom-btn';
 import {
   Form,
   FormControl,
@@ -15,13 +15,13 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../common/form";
-import { Input } from "../nativewindui/input";
-import { Text } from "../nativewindui/Text";
+} from '../common/form';
+import { Input } from '../nativewindui/input';
+import { Text } from '../nativewindui/Text';
 
 const formSchema = z.object({
   email: z.string().email({
-    message: "Please enter a valid email address.",
+    message: 'Please enter a valid email address.',
   }),
 });
 
@@ -32,27 +32,27 @@ export function ForgotPassword() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: "",
+      email: '',
     },
   });
 
   function handleSubmit(values: FormData) {
-    console.log("Form submitted:", values);
+    console.log('Form submitted:', values);
     forgotPassword(values.email)
-      .then((res) => {
+      .then(res => {
         console.log(res);
-        notify("success", {
+        notify('success', {
           params: {
-            title: "Password reset email sent",
-            description: "Please check your email for a password reset link",
+            title: 'Password reset email sent',
+            description: 'Please check your email for a password reset link',
           },
         });
       })
       .catch(() => {
-        notify("error", {
+        notify('error', {
           params: {
-            title: "You cannot reset your password",
-            description: "Please contact support",
+            title: 'You cannot reset your password',
+            description: 'Please contact support',
           },
         });
       });
@@ -64,8 +64,8 @@ export function ForgotPassword() {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
     >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
@@ -103,7 +103,7 @@ export function ForgotPassword() {
                 Continue
               </CustomBtn>
 
-              <Link href={"/login"} asChild>
+              <Link href={'/login'} asChild>
                 <Text className="text-center font-semibold text-sm text-link">
                   Back to login
                 </Text>

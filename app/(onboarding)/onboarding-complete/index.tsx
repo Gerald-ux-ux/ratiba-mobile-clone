@@ -1,43 +1,136 @@
-import { GradientHeader } from "@/components/GradientHeader";
-import CheckIcon from "@/components/icons/CheckIcon";
-import { Button } from "@/components/nativewindui/button";
-import { Text } from "@/components/nativewindui/Text";
-import { Link } from "expo-router";
-import React from "react";
-import { View } from "react-native";
+import CustomBtn from '@/components/common/custom-btn';
+import { GradientHeader } from '@/components/GradientHeader';
+import { Text } from '@/components/nativewindui/Text';
+import { useOnboardingStore } from '@/store/onboarding';
+import { router } from 'expo-router';
+import React from 'react';
+import { ScrollView, View } from 'react-native';
+import {
+  BriefcaseIcon,
+  CalendarIcon,
+  HashtagIcon,
+  MapPinIcon,
+  StarIcon,
+  UserIcon,
+} from 'react-native-heroicons/outline';
 
-type Props = {};
+const OnboardingComplete = () => {
+  const { formData, resetOnboarding } = useOnboardingStore();
 
-const index = (props: Props) => {
+  const handleGoHome = () => {
+    resetOnboarding();
+    router.push('/(onboarding)/personal-details');
+  };
+
+  const infoItems = [
+    {
+      icon: HashtagIcon,
+      label: 'National ID',
+      value: formData.basicDetails.nationalIdNumber,
+      show: !!formData.basicDetails.nationalIdNumber,
+    },
+    {
+      icon: CalendarIcon,
+      label: 'Date of Birth',
+      value: formData.basicDetails.dateOfBirth
+        ? new Date(formData.basicDetails.dateOfBirth).toLocaleDateString()
+        : null,
+      show: !!formData.basicDetails.dateOfBirth,
+    },
+    {
+      icon: MapPinIcon,
+      label: 'Location',
+      value: formData.basicDetails.location.address,
+      show: !!formData.basicDetails.location.address,
+    },
+    {
+      icon: BriefcaseIcon,
+      label: 'Industry',
+      value: formData.industrySelection.industry.name,
+      show: !!formData.industrySelection.industry.name,
+    },
+    {
+      icon: UserIcon,
+      label: 'Profession Type',
+      value: formData.industrySelection.professionType.name,
+      show: !!formData.industrySelection.professionType.name,
+    },
+    {
+      icon: UserIcon,
+      label: 'Medical Personnel',
+      value: formData.industrySelection.medicalPersonnel.name,
+      show: !!formData.industrySelection.medicalPersonnel.name,
+    },
+    {
+      icon: StarIcon,
+      label: 'Specialty',
+      value: formData.industrySelection.specialty.name,
+      show: !!formData.industrySelection.specialty.name,
+    },
+    {
+      icon: HashtagIcon,
+      label: 'Registration Number',
+      value: formData.industrySelection.registrationNumber,
+      show: !!formData.industrySelection.registrationNumber,
+    },
+  ].filter(item => item.show);
+
   return (
     <View className="flex-1 bg-white">
       <GradientHeader
-        title="Congratulations!"
-        subtitle="You are all set!"
+        title="Industry Setup Complete"
+        subtitle="Your profile has been successfully configured, please review your details below"
         fontWeight="bold"
       />
-      <View className="flex-1 items-center justify-start p-8 gap-2">
-        <CheckIcon />
-        <Text fontWeight="Medium" className="text-lg">
-          You are all set!
-        </Text>
-        <Text className="text-[#666] text-sm text-center mb-4">
-          You can now start using the app to find and connect with other
-          professionals.
-        </Text>
-        <Link href="/" asChild>
-          <Button className="w-1/2">
+
+      <ScrollView className="flex-1 mb-8 px-4 ">
+        <View className="w-full my-6">
+          <View className="bg-white  overflow-hidden">
+            <View className="">
+              <View className="gap-4">
+                {infoItems.map((item, index) => (
+                  <View
+                    key={index}
+                    className="flex-row items-center gap-4 p-3 bg-gray-50 rounded-xl"
+                  >
+                    <View className="w-10 h-10 bg-[#e6f2f0] rounded-lg items-center justify-center flex-shrink-0">
+                      <item.icon size={18} color="#179189" />
+                    </View>
+                    <View className="flex-1 min-w-0">
+                      <Text className="text-sm font-medium text-gray-500 mb-1">
+                        {item.label}
+                      </Text>
+                      <Text className="text-gray-900 font-semibold truncate">
+                        {item.value}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+        </View>
+
+        <View className="items-center mb-8">
+          <Text className="text-gray-600 text-center text-sm">
+            You are now ready to join an organization. Ask your admin to send
+            you an invite to get started.
+          </Text>
+        </View>
+
+        <View className="items-center w-1/2 mx-auto">
+          <CustomBtn onPress={handleGoHome}>
             <Text
-              className="text-white text-sm text-center"
               fontWeight="SemiBold"
+              className="text-white rounded-lg text-sm"
             >
               Go Home
             </Text>
-          </Button>
-        </Link>
-      </View>
+          </CustomBtn>
+        </View>
+      </ScrollView>
     </View>
   );
 };
 
-export default index;
+export default OnboardingComplete;

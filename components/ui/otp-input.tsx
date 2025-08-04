@@ -1,13 +1,13 @@
-import { cn } from '@/lib/utils'
-import { KeyboardAvoidingView, Text } from 'react-native'
-import { OtpInput as OtpInputComponent } from 'react-native-otp-entry'
+import { cn } from '@/lib/utils';
+import { KeyboardAvoidingView, Text } from 'react-native';
+import { OtpInput as OtpInputComponent } from 'react-native-otp-entry';
 
 export function OtpInput({
   label,
   className,
 }: {
-  label?: string
-  className?: string
+  label?: string;
+  className?: string;
 }) {
   return (
     <KeyboardAvoidingView
@@ -18,9 +18,9 @@ export function OtpInput({
 
       <OtpInputComponent
         numberOfDigits={6}
-        onTextChange={(text) => console.log(text)}
+        onTextChange={text => console.log(text)}
         focusColor="red"
       />
     </KeyboardAvoidingView>
-  )
+  );
 }

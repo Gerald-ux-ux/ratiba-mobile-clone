@@ -12,7 +12,7 @@ const BASE_API_URL = process.env.EXPO_PUBLIC_API_URL || ''
 const DEFAULT_TIMEOUT = 30000
 
 const TOKEN_KEY = 'access_token'
-console.log('BASE_API_URL', process.env.EXPO_GOOGLE_MAPS_API_KEY)
+
 //Type res 
 interface ApiResponse<T = unknown> {
   data: T
@@ -75,8 +75,7 @@ export async function GET<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.get(url, config)
-  console.log('response', response)
-  return {
+    return {
     data: response.data,
     status: response.status,
   }
@@ -92,7 +91,6 @@ export async function POST<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.post(url, data, config)
-  // console.log('response', response)
   return {
     data: response.data,
     status: response.status,
@@ -109,7 +107,6 @@ export async function PUT<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.put(url, data, config)
-  console.log('response', response)
   return {
     data: response.data,
     status: response.status,
@@ -126,7 +123,6 @@ export async function PATCH<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.patch(url, data, config)
-  console.log('response', response)
   return {
     data: response.data,
     status: response.status,
@@ -142,7 +138,6 @@ export async function DELETE<T>(
     config.headers = { ...config.headers, skipAuth: true }
   }
   const response: AxiosResponse = await api.delete(url, config)
-  console.log('response', response)
   return {
     data: response.data,
     status: response.status,
