@@ -17,9 +17,11 @@ module.exports = {
         secondary: {
           DEFAULT: '#CBCBCB',
           dark: '#A6A6A6',
+          secondary: '#16ACA1',
+
           light: '#CBCBCB',
           foreground: '#FFFFFF',
-          text: '#666666'
+          text: '#666666',
         },
         accent: {
           DEFAULT: '#FF9100', // orange for links

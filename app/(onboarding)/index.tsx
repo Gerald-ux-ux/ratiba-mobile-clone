@@ -1,15 +1,13 @@
-import { GradientHeader } from "@/components/GradientHeader";
-import { ProfessionIcon } from "@/components/icons/ProfessionIcon";
-import { Button } from "@/components/nativewindui/button";
-import { Text } from "@/components/nativewindui/Text";
-import { useAuth } from "@/context/AuthContext";
-import { getMonthName, getTodayInfo } from "@/lib/utils";
-import { Link } from "expo-router";
-import React from "react";
-import { View } from "react-native";
+import { GradientHeader } from '@/components/GradientHeader'
+import { ProfessionIcon } from '@/components/icons/ProfessionIcon'
+import { Button } from '@/components/nativewindui/button'
+import { Text } from '@/components/nativewindui/Text'
+import { getMonthName, getTodayInfo } from '@/lib/utils'
+import { Link } from 'expo-router'
+import React from 'react'
+import { View } from 'react-native'
 
 const Onboarding = () => {
-  const { doLogout, user } = useAuth();
   return (
     <View className="bg-white flex-1 ">
       <GradientHeader
@@ -37,7 +35,7 @@ const Onboarding = () => {
         </Link>
       </View>
     </View>
-  );
-};
+  )
+}
 
-export default Onboarding;
+export default Onboarding

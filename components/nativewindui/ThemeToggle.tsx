@@ -1,16 +1,16 @@
-import { Icon } from '@roninoss/icons'
-import { Pressable, View } from 'react-native'
+import { Icon } from '@roninoss/icons';
+import { Pressable, View } from 'react-native';
 import Animated, {
   LayoutAnimationConfig,
   ZoomInRotate,
-} from 'react-native-reanimated'
+} from 'react-native-reanimated';
 
-import { useColorScheme } from '@/lib/ui/useColorScheme'
-import { cn } from '@/lib/utils'
-import { COLORS } from '@/theme/colors'
+import { useColorScheme } from '@/lib/ui/useColorScheme';
+import { cn } from '@/lib/utils';
+import { COLORS } from '@/theme/colors';
 
 export function ThemeToggle() {
-  const { colorScheme, setColorScheme } = useColorScheme()
+  const { colorScheme, setColorScheme } = useColorScheme();
   return (
     <LayoutAnimationConfig skipEntering>
       <Animated.View
@@ -20,7 +20,7 @@ export function ThemeToggle() {
       >
         <Pressable
           onPress={() => {
-            setColorScheme(colorScheme === 'dark' ? 'light' : 'dark')
+            setColorScheme(colorScheme === 'dark' ? 'light' : 'dark');
           }}
           className="opacity-80"
         >
@@ -46,5 +46,5 @@ export function ThemeToggle() {
         </Pressable>
       </Animated.View>
     </LayoutAnimationConfig>
-  )
+  );
 }
