@@ -106,7 +106,7 @@ export function GradientHeader({
           </View>
 
           {profile && (
-            <View className="gap-2 h-56 justify-end flex items-center">
+            <View className="gap-2 h-48 justify-end flex items-center">
               <View className="bg-[#F2F2F2] items-center flex justify-center rounded-full w-16 h-16">
                 <Text style={{ fontFamily }} className="text-center  text-2xl ">
                   {profile.initials}
