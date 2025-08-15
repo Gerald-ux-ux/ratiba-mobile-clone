@@ -1,3 +1,4 @@
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "expo-dev-client";
@@ -80,19 +81,21 @@ export default function RootLayout() {
   return (
     <>
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <NotificationsProvider>
-          <StatusBar
-            key={`root-status-bar-${isDarkColorScheme ? "light" : "dark"}`}
-            style={isDarkColorScheme ? "light" : "dark"}
-          />
-          <NavThemeProvider value={NAV_THEME[colorScheme]}>
-            <QueryClientProvider client={queryClient}>
-              <AuthProvider>
-                <Screens />
-              </AuthProvider>
-            </QueryClientProvider>
-          </NavThemeProvider>
-        </NotificationsProvider>
+        <BottomSheetModalProvider>
+          <NotificationsProvider>
+            <StatusBar
+              key={`root-status-bar-${isDarkColorScheme ? "light" : "dark"}`}
+              style={isDarkColorScheme ? "light" : "dark"}
+            />
+            <NavThemeProvider value={NAV_THEME[colorScheme]}>
+              <QueryClientProvider client={queryClient}>
+                <AuthProvider>
+                  <Screens />
+                </AuthProvider>
+              </QueryClientProvider>
+            </NavThemeProvider>
+          </NotificationsProvider>
+        </BottomSheetModalProvider>
       </GestureHandlerRootView>
     </>
   );

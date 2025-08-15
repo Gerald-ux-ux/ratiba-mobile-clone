@@ -1,9 +1,13 @@
 import { GradientHeader } from "@/components/GradientHeader";
+import { Sheet, useSheetRef } from "@/components/nativewindui/Sheet";
+import BottomSheetContent from "@/components/tabs/account/bottom-sheet-content";
 import { useAuth } from "@/context/AuthContext";
+import { BottomSheetView } from "@gorhom/bottom-sheet";
 import { SafeAreaView, View } from "react-native";
 
 export default function Account() {
   const { user } = useAuth();
+  const bottomSheetModalRef = useSheetRef();
 
   const getInitials = (firstName?: string, lastName?: string) => {
     if (!firstName || !lastName) return "";
@@ -20,11 +24,23 @@ export default function Account() {
           email: user?.email,
           action: {
             label: "Switch Profile",
-            handlePress: () => console.log("yes"),
+            handlePress: () => bottomSheetModalRef.current?.present(),
           },
         }}
       />
-      <SafeAreaView className=""></SafeAreaView>
+      <SafeAreaView className="">
+        <Sheet
+          backgroundStyle={{ backgroundColor: "white" }}
+          ref={bottomSheetModalRef}
+          snapPoints={[500]}
+        >
+          <BottomSheetView className="flex-1 items-center justify-center pb-8 ">
+            <BottomSheetContent
+              onClose={() => bottomSheetModalRef.current?.dismiss()}
+            />
+          </BottomSheetView>
+        </Sheet>
+      </SafeAreaView>
     </View>
   );
 }
