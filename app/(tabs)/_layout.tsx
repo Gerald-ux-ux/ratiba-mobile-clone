@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { SafeAreaView, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import {
   CalendarIcon,
   ChatBubbleOvalLeftIcon,
@@ -34,15 +34,15 @@ const tabsConfig: TabItem[] = [
     icon: ChatBubbleOvalLeftIcon,
   },
   {
-    name: "profile",
-    title: "Profile",
+    name: "account",
+    title: "Account",
     headerShown: false,
     icon: UserIcon,
   },
 ];
 export default function TabLayout() {
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <View className="flex-1 bg-white">
       <Tabs
         screenOptions={{
           tabBarActiveTintColor: "#17937D",
@@ -50,7 +50,6 @@ export default function TabLayout() {
           headerShown: false,
           tabBarStyle: {
             backgroundColor: "#fff",
-            height: 70,
             justifyContent: "space-between",
             alignItems: "center",
             paddingTop: 10,
@@ -88,6 +87,6 @@ export default function TabLayout() {
           />
         ))}
       </Tabs>
-    </SafeAreaView>
+    </View>
   );
 }
