@@ -1,11 +1,11 @@
-import { GradientHeader } from '@/components/GradientHeader'
-import { ProfessionIcon } from '@/components/icons/ProfessionIcon'
-import { Button } from '@/components/nativewindui/button'
-import { Text } from '@/components/nativewindui/Text'
-import { getMonthName, getTodayInfo } from '@/lib/utils'
-import { Link } from 'expo-router'
-import React from 'react'
-import { View } from 'react-native'
+import { GradientHeader } from "@/components/GradientHeader";
+import { ProfessionIcon } from "@/components/icons/ProfessionIcon";
+import { Button } from "@/components/nativewindui/button";
+import { Text } from "@/components/nativewindui/Text";
+import { getMonthName, getTodayInfo } from "@/lib/utils";
+import { Link } from "expo-router";
+import React from "react";
+import { View } from "react-native";
 
 const Onboarding = () => {
   return (
@@ -33,9 +33,16 @@ const Onboarding = () => {
             </Text>
           </Button>
         </Link>
+        <Link className="mt-4" href="/(tabs)" asChild>
+          <Button>
+            <Text fontWeight="SemiBold" className="text-white text-sm">
+              Go home profession
+            </Text>
+          </Button>
+        </Link>
       </View>
     </View>
-  )
-}
+  );
+};
 
-export default Onboarding
+export default Onboarding;
