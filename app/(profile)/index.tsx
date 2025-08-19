@@ -1,3 +1,5 @@
+import ProfileInfoItem from "@/components/account/profile/profile-info-item";
+import ProfileInfoSection from "@/components/account/profile/profile-info-section";
 import BackBtn from "@/components/common/back-btn";
 import {
   GradientHeader,
@@ -6,11 +8,10 @@ import {
   HeaderRow,
   HeaderTitle,
 } from "@/components/GradientHeader";
-import ProfileInfoItem from "@/components/profile/profile-info-item";
-import ProfileInfoSection from "@/components/profile/profile-info-section";
 import { useAuth } from "@/context/AuthContext";
 import { getInitials } from "@/utils/helper";
 import { createUserProfileInfo } from "@/utils/profile/profile-helpers";
+import { router } from "expo-router";
 import React from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 
@@ -33,7 +34,10 @@ export default function Index() {
       </GradientHeader>
       <ScrollView>
         <View className="p-4">
-          <TouchableOpacity className="my-2 mb-4  w-full items-end flex">
+          <TouchableOpacity
+            onPress={() => router.push("/edit")}
+            className="my-2 mb-4  w-full items-end flex"
+          >
             <Text className="text-primary-500">Edit</Text>
           </TouchableOpacity>
           <View className="flex-row items-center justify-between">
