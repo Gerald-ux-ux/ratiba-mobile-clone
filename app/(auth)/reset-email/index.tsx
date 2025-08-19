@@ -1,7 +1,7 @@
-import { ForgotPassword } from "@/components/auth/forgot-password";
-import { GradientHeader } from "@/components/GradientHeader";
-import React from "react";
-import { View } from "react-native";
+import { ForgotPassword } from '@/components/auth/forgot-password';
+import { GradientHeader } from '@/components/GradientHeader';
+import React from 'react';
+import { View } from 'react-native';
 
 export default function index() {
   return (

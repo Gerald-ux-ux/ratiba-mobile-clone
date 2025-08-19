@@ -1,5 +1,5 @@
-import * as React from "react";
-import Svg, { Path, SvgProps } from "react-native-svg";
+import * as React from 'react';
+import Svg, { Path, SvgProps } from 'react-native-svg';
 const SvgComponent = (props: SvgProps) => (
   <Svg width={81} height={82} fill="none" {...props}>
     <Path

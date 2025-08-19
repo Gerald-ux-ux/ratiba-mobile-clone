@@ -1,11 +1,9 @@
-import { GradientHeader } from "@/components/GradientHeader";
-import LoginForm from "@/components/auth/login-form";
-import React from "react";
-import { View } from "react-native";
+import { GradientHeader } from '@/components/GradientHeader';
+import LoginForm from '@/components/auth/login-form';
+import React from 'react';
+import { View } from 'react-native';
 
-type Props = {};
-
-const Login = (props: Props) => {
+const Login = () => {
   return (
     <View className="flex-1 bg-white">
       <GradientHeader
