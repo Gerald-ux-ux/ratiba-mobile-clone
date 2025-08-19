@@ -1,15 +1,21 @@
-import RegisterForm from '@/components/auth/register-form';
-import { GradientHeader } from '@/components/GradientHeader';
-import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import RegisterForm from "@/components/auth/register-form";
+import {
+  GradientHeader,
+  HeaderCenter,
+  HeaderRow,
+  HeaderSubtitle,
+  HeaderTitle,
+} from "@/components/GradientHeader";
+import React from "react";
+import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 
 type Props = {};
 
 const Register = (props: Props) => {
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      behavior={Platform.OS === "ios" ? "padding" : "padding"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
       className="flex-1 bg-white"
     >
       <ScrollView
@@ -18,11 +24,16 @@ const Register = (props: Props) => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1">
-          <GradientHeader
-            title="Create account"
-            subtitle="Enter your information to get your account ready"
-            fontWeight="bold"
-          />
+          <GradientHeader>
+            <HeaderRow>
+              <HeaderCenter>
+                <HeaderTitle fontWeight="bold">Create account</HeaderTitle>
+                <HeaderSubtitle>
+                  Enter your information to get your account ready
+                </HeaderSubtitle>
+              </HeaderCenter>
+            </HeaderRow>
+          </GradientHeader>
           <View className="flex-1 p-6">
             <RegisterForm />
           </View>

@@ -1,4 +1,10 @@
-import { GradientHeader } from "@/components/GradientHeader";
+import {
+  GradientHeader,
+  HeaderCenter,
+  HeaderRow,
+  HeaderSubtitle,
+  HeaderTitle,
+} from "@/components/GradientHeader";
 import { ProfessionIcon } from "@/components/icons/ProfessionIcon";
 import { Button } from "@/components/nativewindui/button";
 import { Text } from "@/components/nativewindui/Text";
@@ -10,10 +16,16 @@ import { View } from "react-native";
 const Onboarding = () => {
   return (
     <View className="bg-white flex-1 ">
-      <GradientHeader
-        title={getMonthName(new Date().getMonth())}
-        subtitle={`${getTodayInfo().dayName}, ${getTodayInfo().day}`}
-      />
+      <GradientHeader>
+        <HeaderRow>
+          <HeaderCenter>
+            <HeaderTitle>{getMonthName(new Date().getMonth())}</HeaderTitle>
+            <HeaderSubtitle>{`${getTodayInfo().dayName}, ${
+              getTodayInfo().day
+            }`}</HeaderSubtitle>
+          </HeaderCenter>
+        </HeaderRow>
+      </GradientHeader>
 
       <View className=" items-center justify-center p-8">
         <View className="flex items-center justify-center bg-[#EDF5F4] w-[72px] h-[72px] rounded-full mb-6">

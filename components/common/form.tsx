@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   Controller,
   FormProvider,
@@ -7,10 +7,10 @@ import {
   type ControllerProps,
   type FieldPath,
   type FieldValues,
-} from 'react-hook-form';
-import { Text, View } from 'react-native';
+} from "react-hook-form";
+import { Text, View } from "react-native";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 // Simple Slot implementation for React Native
 const Slot = React.forwardRef<View, React.ComponentProps<typeof View>>(
@@ -29,13 +29,13 @@ const Slot = React.forwardRef<View, React.ComponentProps<typeof View>>(
   }
 );
 
-Slot.displayName = 'Slot';
+Slot.displayName = "Slot";
 
 const Form = FormProvider;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 > = {
   name: TName;
 };
@@ -46,7 +46,7 @@ const FormFieldContext = React.createContext<FormFieldContextValue>(
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 >({
   ...props
 }: ControllerProps<TFieldValues, TName>) => {
@@ -65,7 +65,7 @@ const useFormField = () => {
   const fieldState = getFieldState(fieldContext.name, formState);
 
   if (!fieldContext) {
-    throw new Error('useFormField should be used within <FormField>');
+    throw new Error("useFormField should be used within <FormField>");
   }
 
   const { id } = itemContext;
@@ -93,7 +93,7 @@ function FormItem({ className, ...props }: React.ComponentProps<typeof View>) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <View className={cn('gap-2', className)} {...props} />
+      <View className={cn("gap-2", className)} {...props} />
     </FormItemContext.Provider>
   );
 }
@@ -104,8 +104,8 @@ function FormLabel({ className, ...props }: React.ComponentProps<typeof Text>) {
   return (
     <Text
       className={cn(
-        'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-secondary-text',
-        error && 'text-red-500',
+        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-secondary-text",
+        error && "text-red-500",
         className
       )}
       {...props}
@@ -114,8 +114,7 @@ function FormLabel({ className, ...props }: React.ComponentProps<typeof Text>) {
 }
 
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
-  const { error, formItemId, formDescriptionId, formMessageId } =
-    useFormField();
+  const { error, formItemId, formMessageId } = useFormField();
 
   return (
     <Slot
@@ -135,7 +134,7 @@ function FormDescription({
   return (
     <Text
       id={formDescriptionId}
-      className={cn('text-sm text-gray-500', className)}
+      className={cn("text-sm text-gray-500", className)}
       {...props}
     />
   );
@@ -146,7 +145,7 @@ function FormMessage({
   ...props
 }: React.ComponentProps<typeof Text>) {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message ?? '') : props.children;
+  const body = error ? String(error?.message ?? "") : props.children;
 
   if (!body) {
     return null;
@@ -155,7 +154,7 @@ function FormMessage({
   return (
     <Text
       id={formMessageId}
-      className={cn('text-sm text-red-500', className)}
+      className={cn("text-sm text-red-500", className)}
       {...props}
     >
       {body}

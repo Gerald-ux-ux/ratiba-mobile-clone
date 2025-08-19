@@ -1,9 +1,18 @@
-import { GradientHeader } from "@/components/GradientHeader";
+import {
+  GradientHeader,
+  HeaderProfile,
+  HeaderProfileAction,
+  HeaderProfileAvatar,
+  HeaderProfileEmail,
+  HeaderProfileName,
+} from "@/components/GradientHeader";
 import { Sheet, useSheetRef } from "@/components/nativewindui/Sheet";
 import BottomSheetContent from "@/components/tabs/account/bottom-sheet-content";
 import { useAuth } from "@/context/AuthContext";
+import { getInitials } from "@/utils/helper";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
 import { router } from "expo-router";
+import React from "react";
 import {
   FlatList,
   SafeAreaView,
@@ -11,7 +20,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-
 import {
   BanknotesIcon,
   ChevronRightIcon,
@@ -64,25 +72,25 @@ export default function Account() {
   const { user } = useAuth();
   const bottomSheetModalRef = useSheetRef();
 
-  const getInitials = (firstName?: string, lastName?: string) => {
-    if (!firstName || !lastName) return "";
-    return `${firstName.charAt(0)}${lastName.charAt(0)}`;
-  };
-
   return (
     <View className="bg-[#F7F9FB] flex-1 ">
-      <GradientHeader
-        fontWeight="medium"
-        profile={{
-          full_name: `${user?.first_name} ${user?.last_name}`,
-          initials: getInitials(user?.first_name, user?.last_name),
-          email: user?.email,
-          action: {
-            label: "Switch Profile",
-            handlePress: () => bottomSheetModalRef.current?.present(),
-          },
-        }}
-      />
+      <GradientHeader>
+        <HeaderProfile>
+          <HeaderProfileAvatar
+            initials={getInitials(user?.first_name, user?.last_name)}
+            fontWeight="medium"
+          />
+          <HeaderProfileName
+            name={`${user?.first_name} ${user?.last_name}`}
+            fontWeight="medium"
+          />
+          <HeaderProfileEmail email={user?.email || ""} fontWeight="medium" />
+          <HeaderProfileAction
+            label="Switch Profile"
+            onPress={() => bottomSheetModalRef.current?.present()}
+          />
+        </HeaderProfile>
+      </GradientHeader>
       <SafeAreaView className="flex-1 ">
         <FlatList
           data={accountPages}

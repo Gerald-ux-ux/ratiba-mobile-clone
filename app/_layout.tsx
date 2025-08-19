@@ -39,20 +39,13 @@ const Screens = () => {
       <Stack.Protected guard={isLoggedIn}>
         <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
 
-        {/* <Stack.Screen name="index" options={{ headerShown: false }} /> */}
+        <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="(profile)" options={{ headerShown: false }} />
-        <Stack.Screen name="index" />
-        <Stack.Screen name="documents" />
-        <Stack.Screen name="organizations" />
-        <Stack.Screen name="records" />
-        <Stack.Screen name="privacy-security" />
-        <Stack.Screen name="timesheet" />
-        <Stack.Screen name="earnings" />
       </Stack.Protected>
       <Stack.Protected guard={!isLoggedIn}>
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        {/* <Stack.Screen name="index" options={{ headerShown: false }} /> */}
+        <Stack.Screen name="index" options={{ headerShown: false }} />
       </Stack.Protected>
 
       <Stack.Screen name="+not-found" />
