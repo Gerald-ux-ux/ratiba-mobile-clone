@@ -6,6 +6,7 @@ import {
   HeaderRow,
   HeaderTitle,
 } from "@/components/GradientHeader";
+import { router } from "expo-router";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { ArrowUpTrayIcon } from "../../components/icons/ArrowUpTrayIcon";
 import { BanknotesIcon } from "../../components/icons/BanknotesIcon";
@@ -58,7 +59,10 @@ export default function Documents() {
         <View className="mb-8">
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-lg font-bold">Bank Details</Text>
-            <TouchableOpacity className="bg-primary w-20 h-8 items-center justify-center px-2 py-1 rounded-md">
+            <TouchableOpacity
+              onPress={() => router.push("/bank-details")}
+              className="bg-primary w-20 h-8 items-center justify-center px-2 py-1 rounded-md"
+            >
               <Text
                 style={{ fontFamily: "Lexend-SemiBold" }}
                 className="text-white text-sm"
