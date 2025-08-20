@@ -1,5 +1,5 @@
 import BackBtn from "@/components/common/back-btn";
-import CustomBtn from "@/components/common/custom-btn";
+
 import {
   GradientHeader,
   HeaderCenter,
@@ -7,6 +7,9 @@ import {
   HeaderRow,
   HeaderTitle,
 } from "@/components/GradientHeader";
+
+import { router } from "expo-router";
+
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { ArrowUpTrayIcon } from "../../components/icons/ArrowUpTrayIcon";
 import { BanknotesIcon } from "../../components/icons/BanknotesIcon";
@@ -59,7 +62,19 @@ export default function Documents() {
         <View className="mb-8">
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-lg font-bold">Bank Details</Text>
-            <CustomBtn>Add</CustomBtn>
+
+            <TouchableOpacity
+              onPress={() => router.push("/bank-details")}
+              className="bg-primary w-20 h-8 items-center justify-center px-2 py-1 rounded-md"
+            >
+              <Text
+                style={{ fontFamily: "Lexend-SemiBold" }}
+                className="text-white text-sm"
+              >
+                Add
+              </Text>
+            </TouchableOpacity>
+
           </View>
 
           <View className="items-center ">
@@ -69,7 +84,9 @@ export default function Documents() {
             <Text className="text-lg font-semibold mt-4">
               Add your bank details
             </Text>
-            <Text className="text-gray-500 text-center mt-2">
+
+            <Text className="text-secondary-dark text-center mt-2">
+
               Your details will be securely stored and will only be used for
               payments
             </Text>
