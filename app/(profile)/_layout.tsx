@@ -11,7 +11,9 @@ export default function ProfileLayout() {
       <Stack.Screen name="timesheet" />
       <Stack.Screen name="earnings" />
       <Stack.Screen name="edit" />
+
       <Stack.Screen name="bank-details" />
+
     </Stack>
   );
 }
