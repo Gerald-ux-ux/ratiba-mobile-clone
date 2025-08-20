@@ -10,7 +10,7 @@ export default function CustomBtn({
   onPress,
   classname,
 }: {
-  variant?: "primary" | "secondary" | "tonal" | "plain";
+  variant?: "primary" | "secondary" | "tonal" | "plain" | "destructive";
   children: React.ReactNode;
   disabled?: boolean;
   classname?: string;
@@ -27,6 +27,7 @@ export default function CustomBtn({
         variant === "primary",
         variant === "secondary",
         variant === "tonal",
+        variant === "destructive",
         variant === "plain"
       )}
     >
