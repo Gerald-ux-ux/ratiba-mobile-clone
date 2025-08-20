@@ -6,11 +6,12 @@ import {
   HeaderRow,
   HeaderTitle,
 } from "@/components/GradientHeader";
-import { ScrollView, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { InformationCircleIcon } from "react-native-heroicons/outline";
 export default function Organizations() {
   const organizations = [
     {
+      id: 1,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Permanent Employee",
@@ -20,6 +21,7 @@ export default function Organizations() {
       date: "Started 24 July 2018",
     },
     {
+      id: 2,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Permanent Consultant",
@@ -29,6 +31,7 @@ export default function Organizations() {
       date: "Started 24 July 2018",
     },
     {
+      id: 3,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Contract Employee",
@@ -38,6 +41,7 @@ export default function Organizations() {
       date: "Started 24 July 2018",
     },
     {
+      id: 4,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Locum Employee",
@@ -45,6 +49,7 @@ export default function Organizations() {
       date: "Started 24 July 2018",
     },
     {
+      id: 5,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Contract Consultant",
@@ -52,6 +57,7 @@ export default function Organizations() {
       date: "Started 24 July 2018",
     },
     {
+      id: 6,
       name: "The Nairobi Hospital",
       branch: "Arwings Kodheck, Branch",
       status: "Locum Consultant",
@@ -91,44 +97,48 @@ export default function Organizations() {
           </HeaderCenter>
         </HeaderRow>
       </GradientHeader>
-      <ScrollView className="p-4">
-        {organizations.map((org, index) => (
-          <View
-            key={index}
-            className="mb-4 p-4 border border-gray-200 rounded-lg"
-          >
-            <View className="flex-row justify-between items-start">
-              <View>
-                <Text className="font-bold text-lg">{org.name}</Text>
-                <Text className="text-gray-500">{org.branch}</Text>
+      <View className="p-4 mx-2">
+        <FlatList
+          data={organizations}
+          keyExtractor={(item) => item.id.toString()}
+          ItemSeparatorComponent={() => (
+            <View className="h-[2px] bg-gray-200" />
+          )}
+          renderItem={({ item }) => (
+            <View className="mb-4 rounded-lg">
+              <View className="flex-row justify-between items-center">
+                <View>
+                  <Text className="font-bold text-lg">{item.name}</Text>
+                  <Text className="text-gray-500">{item.branch}</Text>
+                </View>
+                <Text
+                  className={`px-2 py-1 rounded-full text-xs ${getStatusStyle(
+                    item.status
+                  )}`}
+                >
+                  {item.status}
+                </Text>
               </View>
-              <Text
-                className={`px-2 py-1 rounded-full text-xs ${getStatusStyle(
-                  org.status
-                )}`}
-              >
-                {org.status}
-              </Text>
-            </View>
 
-            <View className="mt-4">
-              <Text className="text-gray-500">Earnings</Text>
-              <Text className="font-semibold">
-                {org.earnings} {org.hours}
-              </Text>
-            </View>
-
-            {org.extra && (
-              <View className="flex-row items-center mt-2 bg-teal-50 p-2 rounded-md">
-                <InformationCircleIcon color="teal" size={20} />
-                <Text className="text-teal-600 ml-2">{org.extra}</Text>
+              <View className="mt-4">
+                <Text className="text-gray-500">Earnings</Text>
+                <Text className="font-semibold">
+                  {item.earnings} {item.hours}
+                </Text>
               </View>
-            )}
 
-            <Text className="text-gray-400 mt-4 text-xs">{org.date}</Text>
-          </View>
-        ))}
-      </ScrollView>
+              {item.extra && (
+                <View className="flex-row items-center mt-2 bg-teal-50 p-2 rounded-md">
+                  <InformationCircleIcon color="teal" size={20} />
+                  <Text className="text-teal-600 ml-2">{item.extra}</Text>
+                </View>
+              )}
+
+              <Text className="text-gray-400 mt-4 text-xs">{item.date}</Text>
+            </View>
+          )}
+        />
+      </View>
     </View>
   );
 }
