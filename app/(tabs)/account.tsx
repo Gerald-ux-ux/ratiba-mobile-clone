@@ -21,6 +21,7 @@ import {
   View,
 } from "react-native";
 import {
+  ArrowLeftOnRectangleIcon,
   BanknotesIcon,
   ChevronRightIcon,
   ClipboardDocumentListIcon,
@@ -69,7 +70,7 @@ const accountPages = [
   },
 ] as const;
 export default function Account() {
-  const { user } = useAuth();
+  const { user, doLogout } = useAuth();
   const bottomSheetModalRef = useSheetRef();
 
   return (
@@ -110,6 +111,16 @@ export default function Account() {
                   <Text className="ml-4 text-base">{item.name}</Text>
                 </View>
                 <ChevronRightIcon size={20} color="#A6A6A6" />
+              </View>
+            </TouchableOpacity>
+          )}
+          ListFooterComponent={() => (
+            <TouchableOpacity onPress={doLogout} className="mt-4">
+              <View className="flex-row items-center justify-between px-6 py-4 bg-white">
+                <View className="flex-row items-center">
+                  <ArrowLeftOnRectangleIcon size={24} color="red" />
+                  <Text className="ml-4 text-base text-red-600">Logout</Text>
+                </View>
               </View>
             </TouchableOpacity>
           )}
