@@ -13,14 +13,18 @@ const Login = () => {
   return (
     <View className="flex-1 bg-white">
       <GradientHeader>
-        <HeaderRow>
-          <HeaderCenter>
-            <HeaderTitle fontWeight="bold">Log in</HeaderTitle>
-            <HeaderSubtitle>Welcome back, sign in to continue</HeaderSubtitle>
+        <HeaderRow className="py-6">
+          <HeaderCenter className="px-4">
+            <HeaderTitle fontWeight="bold" className="">
+              Log in
+            </HeaderTitle>
+            <HeaderSubtitle className="">
+              Welcome back, sign in to continue
+            </HeaderSubtitle>
           </HeaderCenter>
         </HeaderRow>
       </GradientHeader>
-      <View className="mt-12 p-4">
+      <View className=" mt-4 p-4">
         <LoginForm />
       </View>
     </View>

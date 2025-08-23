@@ -1,6 +1,7 @@
 import {
   GradientHeader,
   HeaderCenter,
+  HeaderLeft,
   HeaderRow,
   HeaderSubtitle,
   HeaderTitle,
@@ -8,21 +9,23 @@ import {
 import { ProfessionIcon } from "@/components/icons/ProfessionIcon";
 import { Button } from "@/components/nativewindui/button";
 import { Text } from "@/components/nativewindui/Text";
-import { getMonthName, getTodayInfo } from "@/lib/utils";
+import { format } from "date-fns";
 import { Link } from "expo-router";
 import React from "react";
 import { View } from "react-native";
+import { Bars3Icon } from "react-native-heroicons/outline";
 
 const Onboarding = () => {
   return (
     <View className="bg-white flex-1 ">
       <GradientHeader>
-        <HeaderRow>
+        <HeaderRow className="flex  py-6  items-center gap-4">
+          <HeaderLeft>
+            <Bars3Icon color="white" size={38} />
+          </HeaderLeft>
           <HeaderCenter>
-            <HeaderTitle>{getMonthName(new Date().getMonth())}</HeaderTitle>
-            <HeaderSubtitle>{`${getTodayInfo().dayName}, ${
-              getTodayInfo().day
-            }`}</HeaderSubtitle>
+            <HeaderTitle>{format(new Date(), "MMMM")}</HeaderTitle>
+            <HeaderSubtitle>{format(new Date(), "eeee do")}</HeaderSubtitle>
           </HeaderCenter>
         </HeaderRow>
       </GradientHeader>

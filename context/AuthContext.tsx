@@ -1,3 +1,4 @@
+import { GET } from "@/actions/apiMethods";
 import { login, register } from "@/actions/auth/actions";
 import { LoginUserData, RegisterRequest } from "@/actions/auth/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -13,8 +14,8 @@ import { useNotifications } from "react-native-notificated";
 
 type AuthContextProps = {
   user: LoginUserData | null;
+  userId: string | null;
   isLoading: boolean;
-  error: string | null;
   doLogin: (email: string, password: string) => Promise<void>;
   doLogout: () => void;
   doRegister: (item: RegisterRequest) => Promise<void>;
@@ -38,22 +39,39 @@ export const useAuth = () => {
 
 const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [user, setUser] = useState<LoginUserData | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const { notify } = useNotifications();
 
   useEffect(() => {
-    const getAccessToken = async () => {
+    const loadAuthData = async () => {
       const token = await AsyncStorage.getItem("access_token");
       setAccessToken(token);
-      const user = await AsyncStorage.getItem("user");
-      if (user) {
-        setUser(JSON.parse(user));
+      const storedUser = await AsyncStorage.getItem("user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+      const storedUserId = await AsyncStorage.getItem("user_id");
+      if (storedUserId) {
+        setUserId(storedUserId);
       }
     };
-    getAccessToken();
+    loadAuthData();
   }, []);
+
+  const fetchAndStoreUserId = async () => {
+    try {
+      const response = await GET<{ user_id: string }>("/auth/me/user-id");
+      if (response.data) {
+        await AsyncStorage.setItem("user_id", response.data.user_id);
+        setUserId(response.data.user_id);
+      }
+    } catch (e) {
+      console.error("Failed to fetch and store user ID", e);
+      // Handle error appropriately
+    }
+  };
 
   const doLogin = async (email: string, password: string) => {
     setIsLoading(true);
@@ -66,6 +84,7 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
         await AsyncStorage.setItem("user", JSON.stringify(d));
         setAccessToken(d.access_token);
         setUser(d);
+        await fetchAndStoreUserId(); // Fetch and store user ID after login
       }
     } catch (error) {
       // setError(error.message);
@@ -84,8 +103,11 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const doLogout = async () => {
     console.log("logout");
     await AsyncStorage.removeItem("access_token");
+    await AsyncStorage.removeItem("user");
+    await AsyncStorage.removeItem("user_id");
     setAccessToken(null);
     setUser(null);
+    setUserId(null);
 
     router.replace("/(auth)/login");
   };
@@ -127,8 +149,8 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       value={{
         accessToken,
         user,
+        userId,
         isLoading,
-        error,
         doLogin,
         doLogout,
         doRegister,

@@ -1,7 +1,6 @@
 import {
   GradientHeader,
   HeaderCenter,
-  HeaderLeft,
   HeaderOnboardingStep,
   HeaderRight,
   HeaderRow,
@@ -20,11 +19,9 @@ const ProfessionDetails = () => {
   return (
     <View className="flex-1 bg-white">
       <GradientHeader>
-        <HeaderRow>
-          <HeaderLeft>
+        <HeaderRow className="pb-12 pt-2">
+          <HeaderCenter className="px-4">
             <HeaderOnboardingStep step={2} totalSteps={2} fontWeight="bold" />
-          </HeaderLeft>
-          <HeaderCenter>
             <HeaderTitle fontWeight="bold">One last step</HeaderTitle>
             <HeaderSubtitle>
               Tell us more about your work so we can personalise your profile
@@ -32,7 +29,7 @@ const ProfessionDetails = () => {
           </HeaderCenter>
           <HeaderRight>
             <Pressable
-              className="p-2 rounded-full bg-white"
+              className="p-1 rounded-full bg-white"
               onPress={() => {
                 setIsExitModalOpen(true);
               }}

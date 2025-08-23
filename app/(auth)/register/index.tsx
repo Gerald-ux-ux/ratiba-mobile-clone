@@ -25,10 +25,12 @@ const Register = (props: Props) => {
       >
         <View className="flex-1">
           <GradientHeader>
-            <HeaderRow>
-              <HeaderCenter>
-                <HeaderTitle fontWeight="bold">Create account</HeaderTitle>
-                <HeaderSubtitle>
+            <HeaderRow className="py-6">
+              <HeaderCenter className="px-4">
+                <HeaderTitle fontWeight="bold" className="">
+                  Create account
+                </HeaderTitle>
+                <HeaderSubtitle className="">
                   Enter your information to get your account ready
                 </HeaderSubtitle>
               </HeaderCenter>

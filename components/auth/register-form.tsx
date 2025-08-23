@@ -1,14 +1,14 @@
-import { RegisterRequest } from '@/actions/auth/types';
-import CustomBtn from '@/components/common/custom-btn';
-import { Input } from '@/components/nativewindui/input';
-import { useAuth } from '@/context/AuthContext';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Checkbox } from 'expo-checkbox';
-import { Link } from 'expo-router';
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { Text, View } from 'react-native';
-import { z } from 'zod';
+import { RegisterRequest } from "@/actions/auth/types";
+import CustomBtn from "@/components/common/custom-btn";
+import { Input } from "@/components/nativewindui/input";
+import { useAuth } from "@/context/AuthContext";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Checkbox } from "expo-checkbox";
+import { Link } from "expo-router";
+import React from "react";
+import { useForm } from "react-hook-form";
+import { Text, View } from "react-native";
+import { z } from "zod";
 import {
   Form,
   FormControl,
@@ -16,25 +16,25 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '../common/form';
+} from "../common/form";
 
 const formSchema = z
   .object({
-    firstName: z.string().min(1, 'First name is required'),
-    lastName: z.string().min(1, 'Last name is required'),
-    email: z.string().email('Invalid email address'),
-    phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-    password: z.string().min(4, 'Password must be at least 4 characters'),
+    firstName: z.string().min(1, "First name is required"),
+    lastName: z.string().min(1, "Last name is required"),
+    email: z.string().email("Invalid email address"),
+    phone: z.string().min(10, "Phone number must be at least 10 digits"),
+    password: z.string().min(4, "Password must be at least 4 characters"),
     confirmPassword: z
       .string()
-      .min(4, 'Password must be at least 4 characters'),
-    terms: z.boolean().refine(data => data, {
-      message: 'You must accept the terms and conditions',
+      .min(4, "Password must be at least 4 characters"),
+    terms: z.boolean().refine((data) => data, {
+      message: "You must accept the terms and conditions",
     }),
   })
-  .refine(data => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
   });
 
 type FormData = z.infer<typeof formSchema>;
@@ -45,18 +45,18 @@ export default function RegisterForm() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
-      password: '',
-      confirmPassword: '',
-      firstName: '',
-      lastName: '',
-      phone: '',
+      email: "",
+      password: "",
+      confirmPassword: "",
+      firstName: "",
+      lastName: "",
+      phone: "",
       terms: false,
     },
   });
 
   function onSubmit(data: FormData) {
-    console.log('registering', data);
+    console.log("registering", data);
     const item: RegisterRequest = {
       first_name: data.firstName,
       last_name: data.lastName,
@@ -64,7 +64,7 @@ export default function RegisterForm() {
       phone_number: data.phone,
       password: data.password,
       confirmed_password: data.confirmPassword,
-      role: 'user',
+      role: "user",
       is_active: true,
     };
     doRegister(item);
@@ -197,7 +197,7 @@ export default function RegisterForm() {
           control={form.control}
           name="terms"
           render={({ field }) => (
-            <FormItem className="flex flex-row items-start gap-2 w-[90%]">
+            <FormItem className="flex mt-4 flex-row items-center gap-4 w-[90%]">
               <FormControl>
                 <Checkbox
                   value={field.value}
@@ -206,12 +206,12 @@ export default function RegisterForm() {
                 />
               </FormControl>
               <FormLabel className="text-sm">
-                I agree to Ratiba’s{' '}
-                <Link href={'/'} asChild>
+                I agree to Ratiba’s{" "}
+                <Link href={"/"} asChild>
                   <Text className="text-link">Privacy Policy</Text>
-                </Link>{' '}
-                and{' '}
-                <Link href={'/'} asChild>
+                </Link>{" "}
+                and{" "}
+                <Link href={"/"} asChild>
                   <Text className="text-link">Terms of Use</Text>
                 </Link>
               </FormLabel>
@@ -224,10 +224,10 @@ export default function RegisterForm() {
           onPress={form.handleSubmit(onSubmit)}
           disabled={!form.formState.isValid || isLoading}
         >
-          {isLoading ? 'Creating account...' : 'Create account'}
+          {isLoading ? "Creating account..." : "Create account"}
         </CustomBtn>
 
-        <Link href={'/login'} asChild>
+        <Link href={"/login"} asChild>
           <Text className="text-center font-medium text-sm text-link">
             Sign in instead
           </Text>

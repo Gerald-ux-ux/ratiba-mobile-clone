@@ -33,7 +33,7 @@ export function GradientHeader({
       accessibilityLabel={accessibilityLabel}
     >
       <SafeAreaView
-        className={clsx(className ? className : "ios:mt-12 android:mt-8")}
+        className={clsx(className ? className : "ios:mt-18 android:mt-8")}
       >
         {children}
       </SafeAreaView>
@@ -69,9 +69,7 @@ export function HeaderRight({
   children: ReactNode;
   className?: string;
 }) {
-  return (
-    <View className={clsx("flex-shrink-0 ml-4", className)}>{children}</View>
-  );
+  return <View className={clsx("flex-shrink-0", className)}>{children}</View>;
 }
 
 export function HeaderRow({

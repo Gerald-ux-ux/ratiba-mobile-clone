@@ -1,15 +1,15 @@
-import { Button } from '@/components/nativewindui/button'
-import { Text } from '@/components/nativewindui/Text'
-import { BlurView } from 'expo-blur'
-import { Link } from 'expo-router'
-import { Modal, View } from 'react-native'
+import { Button } from "@/components/nativewindui/button";
+import { Text } from "@/components/nativewindui/Text";
+import { BlurView } from "expo-blur";
+import { Link } from "expo-router";
+import { Modal, View } from "react-native";
 
-import React from 'react'
+import React from "react";
 
 type Props = {
-  isOpen: boolean
-  toggleModal: (isExitModalOpen: boolean) => void
-}
+  isOpen: boolean;
+  toggleModal: (isExitModalOpen: boolean) => void;
+};
 
 const ExitModal = ({ isOpen, toggleModal }: Props) => {
   return (
@@ -36,14 +36,17 @@ const ExitModal = ({ isOpen, toggleModal }: Props) => {
                 <Button
                   className="bg-[#DEF3F2] "
                   onPress={() => {
-                    toggleModal(false)
+                    toggleModal(false);
                   }}
                   variant="plain"
                 >
                   <Text className="text-primary">Stay here</Text>
                 </Button>
                 <Link href="/" asChild>
-                  <Button className=" bg-secondary-secondary">
+                  <Button
+                    className=" bg-secondary-secondary"
+                    onPress={() => toggleModal(false)}
+                  >
                     <Text className="text-white">Yes, exit process</Text>
                   </Button>
                 </Link>
@@ -53,7 +56,7 @@ const ExitModal = ({ isOpen, toggleModal }: Props) => {
         </BlurView>
       </View>
     </Modal>
-  )
-}
+  );
+};
 
-export default ExitModal
+export default ExitModal;

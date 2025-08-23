@@ -1,13 +1,15 @@
 import {
+  useCreateProfileMutation,
   useGetIndustries,
   useGetProfessionTypes,
   useGetProfessions,
   useGetSpecialties,
-} from '@/actions/onboarding/mutations';
+  useGetSubSpecialties,
+} from "@/actions/onboarding/mutations";
 import {
   industryFormSchema,
   type IndustryFormValues,
-} from '@/actions/onboarding/schemas';
+} from "@/actions/onboarding/schemas";
 import {
   Form,
   FormControl,
@@ -15,23 +17,26 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/common/form';
-import SelectField from '@/components/common/select-field';
-import { Input } from '@/components/nativewindui/input';
-import { useIndustryStore } from '@/store/industry';
-import { useOnboardingStore } from '@/store/onboarding';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, router } from 'expo-router';
-import React, { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { ScrollView, Text, View } from 'react-native';
-import { ChevronDownIcon } from 'react-native-heroicons/outline';
-import CustomBtn from '../common/custom-btn';
+} from "@/components/common/form";
+import SelectField from "@/components/common/select-field";
+import { Input } from "@/components/nativewindui/input";
+import { useIndustryStore } from "@/store/industry";
+import { useOnboardingStore } from "@/store/onboarding";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Link, router } from "expo-router";
+import React, { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { ScrollView, Text, View } from "react-native";
+import { ChevronDownIcon } from "react-native-heroicons/outline";
+import { notify } from "react-native-notificated";
+import CustomBtn from "../common/custom-btn";
 
 export default function IndustrySelectionForm() {
-  const { formData, updateIndustrySelection, updateIndustrySelectionField, canProceed } =
+  const { formData, updateIndustrySelection, updateIndustrySelectionField } =
     useOnboardingStore();
-  const { industries, setIndustries } = useIndustryStore();
+  const { industries, setIndustries, setSpecialties } = useIndustryStore();
+
+  const { mutate, isPending } = useCreateProfileMutation();
 
   const form = useForm<IndustryFormValues>({
     resolver: zodResolver(industryFormSchema),
@@ -40,46 +45,40 @@ export default function IndustrySelectionForm() {
       professionType: formData.industrySelection.professionType,
       medicalPersonnel: formData.industrySelection.medicalPersonnel,
       specialty: formData.industrySelection.specialty,
+      subSpecialty: formData.industrySelection.subSpecialty,
       registrationNumber: formData.industrySelection.registrationNumber,
     },
   });
 
   // Watch form values for progressive revelation
-  const watchedIndustry = form.watch('industry');
-  const watchedProfessionType = form.watch('professionType');
-  const watchedMedicalPersonnel = form.watch('medicalPersonnel');
-  const watchedSpecialty = form.watch('specialty');
+  const watchedIndustry = form.watch("industry");
+  const watchedProfessionType = form.watch("professionType");
+  const watchedMedicalPersonnel = form.watch("medicalPersonnel");
+  const watchedSpecialty = form.watch("specialty");
 
   // API calls
-  const {
-    data: industriesData,
-    isLoading: isLoadingIndustries,
-  } = useGetIndustries({ enabled: industries.length === 0 });
-  const {
-    data: professionTypesData,
-    isLoading: isLoadingProfessionTypes,
-  } = useGetProfessionTypes(watchedIndustry?.id || '');
-  const {
-    data: professionsData,
-    isLoading: isLoadingProfessions,
-  } = useGetProfessions(
-    watchedProfessionType?.id || '',
-    !!watchedProfessionType?.id
-  );
-  const {
-    data: specialtiesData,
-    isLoading: isLoadingSpecialties,
-  } = useGetSpecialties(
-    watchedMedicalPersonnel?.id || '',
-    !!watchedMedicalPersonnel?.id
-  );
-
-
+  const { data: industriesData, isLoading: isLoadingIndustries } =
+    useGetIndustries({ enabled: industries.length === 0 });
+  const { data: professionTypesData, isLoading: isLoadingProfessionTypes } =
+    useGetProfessionTypes(watchedIndustry?.id || "");
+  const { data: professionsData, isLoading: isLoadingProfessions } =
+    useGetProfessions(
+      watchedProfessionType?.id || "",
+      !!watchedProfessionType?.id
+    );
+  const { data: specialtiesData, isLoading: isLoadingSpecialties } =
+    useGetSpecialties(
+      watchedMedicalPersonnel?.id || "",
+      !!watchedMedicalPersonnel?.id
+    );
+  const { data: subSpecialtiesData, isLoading: isLoadingSubSpecialties } =
+    useGetSubSpecialties(watchedSpecialty?.id || "");
 
   const displayIndustries = industries || [];
   const displayProfessionTypes = professionTypesData || [];
   const displayProfessions = professionsData || [];
   const displaySpecialties = specialtiesData || [];
+  const displaySubSpecialties = subSpecialtiesData || [];
 
   // Sync form with store data
   useEffect(() => {
@@ -88,6 +87,7 @@ export default function IndustrySelectionForm() {
       professionType: formData.industrySelection.professionType,
       medicalPersonnel: formData.industrySelection.medicalPersonnel,
       specialty: formData.industrySelection.specialty,
+      subSpecialty: formData.industrySelection.subSpecialty,
       registrationNumber: formData.industrySelection.registrationNumber,
     });
   }, [formData.industrySelection, form]);
@@ -98,23 +98,48 @@ export default function IndustrySelectionForm() {
     }
   }, [industriesData, industries, setIndustries]);
 
-
+  useEffect(() => {
+    if (specialtiesData) {
+      setSpecialties(specialtiesData || []);
+    }
+  }, [specialtiesData, setSpecialties]);
 
   // Progressive revelation logic
   const showProfessionType = !!watchedIndustry?.name;
   const showMedicalPersonnel =
     showProfessionType && !!watchedProfessionType?.name;
   const showSpecialty = showMedicalPersonnel && !!watchedMedicalPersonnel?.name;
-  const showRegistrationNumber = showSpecialty && !!watchedSpecialty?.name;
+  const showSubSpecialty =
+    showSpecialty &&
+    !isLoadingSubSpecialties &&
+    !!subSpecialtiesData &&
+    subSpecialtiesData.length > 0;
+  const showRegistrationNumber =
+    (showSubSpecialty && !!form.watch("subSpecialty")?.name) ||
+    (showSpecialty &&
+      !isLoadingSubSpecialties &&
+      (!subSpecialtiesData || subSpecialtiesData.length === 0));
 
-  const handleSubmit = async (data: IndustryFormValues) => {
-    updateIndustrySelection(data);
-    router.push('/(onboarding)/onboarding-complete');
+  const handleSubmit = async (formData: IndustryFormValues) => {
+    mutate(formData, {
+      onSuccess: (data) => {
+        console.log("data", data);
+        updateIndustrySelection(formData);
+        router.push("/(onboarding)/onboarding-complete");
+      },
+      onError: (error: any) => {
+        notify("error", {
+          params: {
+            title: "Error",
+            description: error?.response?.data?.message || "An error occurred",
+          },
+        });
+      },
+    });
   };
 
-  const isFormValid = form.formState.isValid && canProceed();
+  const isFormValid = form.formState.isValid;
 
-  console.log('isFormValid', isFormValid);
   return (
     <View className="flex-1 bg-white">
       <ScrollView className="flex-1 p-4">
@@ -135,30 +160,37 @@ export default function IndustrySelectionForm() {
                         label="Industry"
                         isLoading={isLoadingIndustries}
                         placeholder="Select industry"
-                        value={field.value?.name || ''}
-                        onSelect={id => {
+                        value={field.value?.name || ""}
+                        onSelect={(id) => {
                           const selectedIndustry = displayIndustries?.find(
-                            i => i.id === id
+                            (i) => i.id === id
                           );
-                    
+
                           if (selectedIndustry) {
                             field.onChange(selectedIndustry);
                             updateIndustrySelectionField(
-                              'industry',
+                              "industry",
                               selectedIndustry
                             );
                             // Clear dependent fields
-                            form.setValue('professionType', { name: '', id: '' });
-                            form.setValue('medicalPersonnel', {
-                              name: '',
-                              id: '',
+                            form.setValue("professionType", {
+                              name: "",
+                              id: "",
                             });
-                            form.setValue('specialty', { name: '', id: '' });
-                            form.setValue('registrationNumber', '');
+                            form.setValue("medicalPersonnel", {
+                              name: "",
+                              id: "",
+                            });
+                            form.setValue("specialty", { name: "", id: "" });
+                            form.setValue("subSpecialty", {
+                              name: "",
+                              id: "",
+                            });
+                            form.setValue("registrationNumber", "");
                           }
                         }}
                         options={
-                          displayIndustries?.map(i => ({
+                          displayIndustries?.map((i) => ({
                             id: i.id,
                             name: i.name,
                           })) || []
@@ -192,28 +224,32 @@ export default function IndustrySelectionForm() {
                           label="Type of profession"
                           isLoading={isLoadingProfessionTypes}
                           placeholder="Select type of profession"
-                          value={field.value?.name || ''}
-                          onSelect={id => {
-                              const selectedProfessionType =
-                              displayProfessionTypes?.find(p => p.id === id);
+                          value={field.value?.name || ""}
+                          onSelect={(id) => {
+                            const selectedProfessionType =
+                              displayProfessionTypes?.find((p) => p.id === id);
 
                             if (selectedProfessionType) {
                               field.onChange(selectedProfessionType);
                               updateIndustrySelectionField(
-                                'professionType',
+                                "professionType",
                                 selectedProfessionType
                               );
                               // Clear dependent fields
-                              form.setValue('medicalPersonnel', {
-                                name: '',
-                                id: '',
+                              form.setValue("medicalPersonnel", {
+                                name: "",
+                                id: "",
                               });
-                              form.setValue('specialty', { name: '', id: '' });
-                              form.setValue('registrationNumber', '');
+                              form.setValue("specialty", { name: "", id: "" });
+                              form.setValue("subSpecialty", {
+                                name: "",
+                                id: "",
+                              });
+                              form.setValue("registrationNumber", "");
                             }
                           }}
                           options={
-                            displayProfessionTypes?.map(p => ({
+                            displayProfessionTypes?.map((p) => ({
                               id: p.id,
                               name: p.name,
                             })) || []
@@ -248,24 +284,28 @@ export default function IndustrySelectionForm() {
                           label="Medical Personnel"
                           isLoading={isLoadingProfessions}
                           placeholder="Select medical personnel"
-                          value={field.value?.name || ''}
-                          onSelect={id => {
+                          value={field.value?.name || ""}
+                          onSelect={(id) => {
                             const selectedProfession = displayProfessions?.find(
-                              p => p.id === id
+                              (p) => p.id === id
                             );
                             if (selectedProfession) {
                               field.onChange(selectedProfession);
                               updateIndustrySelectionField(
-                                'medicalPersonnel',
+                                "medicalPersonnel",
                                 selectedProfession
                               );
                               // Clear dependent fields
-                              form.setValue('specialty', { name: '', id: '' });
-                              form.setValue('registrationNumber', '');
+                              form.setValue("specialty", { name: "", id: "" });
+                              form.setValue("subSpecialty", {
+                                name: "",
+                                id: "",
+                              });
+                              form.setValue("registrationNumber", "");
                             }
                           }}
                           options={
-                            displayProfessions?.map(p => ({
+                            displayProfessions?.map((p) => ({
                               id: p.id,
                               name: p.name,
                             })) || []
@@ -300,23 +340,27 @@ export default function IndustrySelectionForm() {
                           label="Specialty"
                           isLoading={isLoadingSpecialties}
                           placeholder="Select specialty"
-                          value={field.value?.name || ''}
-                          onSelect={id => {
+                          value={field.value?.name || ""}
+                          onSelect={(id) => {
                             const selectedSpecialty = displaySpecialties?.find(
-                              s => s.id === id
+                              (s) => s.id === id
                             );
                             if (selectedSpecialty) {
                               field.onChange(selectedSpecialty);
                               updateIndustrySelectionField(
-                                'specialty',
+                                "specialty",
                                 selectedSpecialty
                               );
                               // Clear dependent field
-                              form.setValue('registrationNumber', '');
+                              form.setValue("subSpecialty", {
+                                name: "",
+                                id: "",
+                              });
+                              form.setValue("registrationNumber", "");
                             }
                           }}
                           options={
-                            displaySpecialties?.map(s => ({
+                            displaySpecialties?.map((s) => ({
                               id: s.id,
                               name: s.name,
                             })) || []
@@ -324,6 +368,55 @@ export default function IndustrySelectionForm() {
                           isRequired={true}
                           isVisible={true}
                           isSpecialty={true}
+                        />
+                      </View>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+
+            {/* Sub-specialty - Only show after specialty is selected */}
+            {showSubSpecialty && (
+              <FormField
+                control={form.control}
+                name="subSpecialty"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      Sub-specialty <Text className="text-red-500">*</Text>
+                    </FormLabel>
+                    <FormControl>
+                      <View className="relative">
+                        <SelectField
+                          label="Sub-specialty"
+                          isLoading={isLoadingSubSpecialties}
+                          placeholder="Select sub-specialty"
+                          value={field.value?.name || ""}
+                          onSelect={(id) => {
+                            const selectedSubSpecialty =
+                              displaySubSpecialties?.find((s) => s.id === id);
+                            if (selectedSubSpecialty) {
+                              field.onChange(selectedSubSpecialty);
+                              updateIndustrySelectionField(
+                                "subSpecialty",
+                                selectedSubSpecialty
+                              );
+                              // Clear dependent field
+                              form.setValue("registrationNumber", "");
+                            }
+                          }}
+                          options={
+                            displaySubSpecialties?.map((s) => ({
+                              id: s.id,
+                              name: s.name,
+                            })) || []
+                          }
+                          isRequired={true}
+                          isVisible={true}
+                          isSubSpecialty={true}
+                          specialtyId={watchedSpecialty?.id}
                         />
                       </View>
                     </FormControl>
@@ -341,7 +434,8 @@ export default function IndustrySelectionForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Registration Number <Text className="text-red-500">*</Text>
+                      Registration Number{" "}
+                      <Text className="text-red-500">*</Text>
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -366,7 +460,8 @@ export default function IndustrySelectionForm() {
         <CustomBtn
           variant="primary"
           onPress={form.handleSubmit(handleSubmit)}
-          disabled={!isFormValid}
+          disabled={!isFormValid || isPending}
+          isLoading={isPending}
         >
           Save
         </CustomBtn>
@@ -383,5 +478,5 @@ export default function IndustrySelectionForm() {
         </Link>
       </View>
     </View>
-  )
+  );
 }
