@@ -8,6 +8,7 @@ export interface RegisterRequest {
   last_name: string;
   email: string;
   phone_number: string;
+  gender: string;
   password: string;
   confirmed_password: string;
   role: string;

@@ -17,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from "../common/form";
+import SelectField from "../common/select-field";
 
 const formSchema = z
   .object({
@@ -24,6 +25,9 @@ const formSchema = z
     lastName: z.string().min(1, "Last name is required"),
     email: z.string().email("Invalid email address"),
     phone: z.string().min(10, "Phone number must be at least 10 digits"),
+    gender: z.enum(["MALE", "FEMALE"], {
+      required_error: "Please select a gender",
+    }),
     password: z.string().min(4, "Password must be at least 4 characters"),
     confirmPassword: z
       .string()
@@ -62,6 +66,7 @@ export default function RegisterForm() {
       last_name: data.lastName,
       email: data.email,
       phone_number: data.phone,
+      gender: data.gender,
       password: data.password,
       confirmed_password: data.confirmPassword,
       role: "user",
@@ -104,6 +109,29 @@ export default function RegisterForm() {
                   onChangeText={field.onChange}
                   value={field.value}
                   autoCapitalize="words"
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="gender"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Gender</FormLabel>
+              <FormControl>
+                <SelectField
+                  label="Gender"
+                  placeholder="Select your gender"
+                  value={field.value}
+                  onSelect={field.onChange}
+                  options={[
+                    { id: "MALE", name: "Male" },
+                    { id: "FEMALE", name: "Female" },
+                  ]}
                 />
               </FormControl>
               <FormMessage />
