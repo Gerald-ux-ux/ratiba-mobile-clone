@@ -127,6 +127,8 @@ export default function IndustrySelectionForm() {
         updateIndustrySelection(formData);
         router.push("/(onboarding)/onboarding-complete");
       },
+
+      //Update error type
       onError: (error: any) => {
         notify("error", {
           params: {

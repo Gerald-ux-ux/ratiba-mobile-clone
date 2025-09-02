@@ -7,14 +7,15 @@ import {
   getTodayShifts,
   getTomorrowShifts,
 } from "@/lib/services/shifts";
+import { ShiftItem } from "@/lib/types/shifts";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import { ChevronRightIcon } from "react-native-heroicons/outline";
 
 export default function Index() {
-  const [today, setToday] = useState<any[]>([]);
-  const [tomorrow, setTomorrow] = useState<any[]>([]);
+  const [today, setToday] = useState<ShiftItem[]>([]);
+  const [tomorrow, setTomorrow] = useState<ShiftItem[]>([]);
 
   useEffect(() => {
     fetchShifts().then((sections) => {
