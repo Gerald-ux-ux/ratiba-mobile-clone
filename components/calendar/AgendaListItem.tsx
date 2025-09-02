@@ -1,41 +1,61 @@
 import { Text } from "@/components/nativewindui/Text";
+import { ShiftItem } from "@/lib/types/shifts";
+import { formatTimeRange } from "@/lib/utils/date";
 import React from "react";
 import { View } from "react-native";
+import UserGroupIcon from "../icons/UserGroupIcon";
 
-type Props = { item: any };
+type Props = { item: ShiftItem };
 
 const AgendaListItem = ({ item }: Props) => {
   return (
-    <View
-      style={{
-        shadowColor: "#818181",
-        shadowOffset: {
-          width: 0,
-          height: 5,
-        },
-        shadowOpacity: 0.36,
-        shadowRadius: 6.68,
-
-        elevation: 11,
-      }}
-      className="flex flex-col gap-2 p-4 box-shadow-md rounded-lg border border-gray-200 my-1"
-    >
-      <View className="flex-row justify-between">
-        <View>
-          <Text className="text-orange-400  text-xs">{item.department}</Text>
-          <Text fontWeight="SemiBold" className="text-sm">
-            {item.startTime} - {item.endTime}
-          </Text>
-        </View>
-        <View className="bg-orange-100 rounded-full flex-row items-center justify-center w-20 h-[21px]">
-          <Text fontWeight="SemiBold" className="text-[10px]">
-            {item.duration}
+    <View className="flex flex-col gap-2 rounded-xl px-2 py-1 bg-white">
+      <View className="flex-row items-center justify-between">
+        <View className="flex-row mt-2 items-center gap-3">
+          <View
+            className={`px-3 py-0.5 rounded-full ${
+              item.status === "Ongoing" ? "bg-amber-100" : "bg-teal-100"
+            }`}
+          >
+            <Text
+              fontWeight="SemiBold"
+              className={`${
+                item.status === "Ongoing" ? "text-amber-700" : "text-primary"
+              } text-xs`}
+            >
+              {item.status ?? "Upcoming"}
+            </Text>
+          </View>
+          <Text className="text-[#666] text-sm">
+            {item.dayType ?? "Full day"}
           </Text>
         </View>
       </View>
-      <Text fontWeight="Medium" className="text-[10px] text-gray-400">
-        {item.title}
+
+      <Text fontWeight="SemiBold" className="">
+        {formatTimeRange(item.startTime, item.endTime)}
       </Text>
+
+      <View className="flex-row items-center flex-wrap gap-2">
+        <Text
+          className={`${
+            item.status === "Ongoing" ? "text-amber-700" : "text-primary"
+          } text-sm`}
+        >
+          {item.department}
+        </Text>
+        <Text className="text-secondary-dark text-sm">|</Text>
+        <Text className="text-secondary-dark text-sm">{item.title}</Text>
+        {typeof item.shiftMembersCount === "number" && (
+          <>
+            <Text className="text-secondary-dark text-sm">|</Text>
+            <UserGroupIcon color="#CBCBCB" />
+            <Text className="text-secondary-dark text-sm">
+              {item.shiftMembersCount} others
+            </Text>
+          </>
+        )}
+      </View>
     </View>
   );
 };

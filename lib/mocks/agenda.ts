@@ -1,3 +1,4 @@
+import { ShiftSection } from "@/lib/types/shifts";
 import { MarkedDates } from "react-native-calendars/src/types";
 
 const today = new Date().toISOString().split("T")[0];
@@ -35,19 +36,19 @@ export const agendaItems = [
       {
         duration: "6h",
         title: "Nairobi Hospital",
-        branch: 'Upperhill',
+        branch: "Upperhill",
         department: "Surgery",
-        startTime: '8:30am',
-        endTime: '12:30pm'
+        startTime: "8:30am",
+        endTime: "12:30pm",
       },
       {
         duration: "1h",
         title: "Medi Clinic",
-        branch: 'Westlands',
+        branch: "Westlands",
         department: "Antinatal",
-        startTime: '10:00am',
-        endTime: '11:00am'
-      }
+        startTime: "10:00am",
+        endTime: "11:00am",
+      },
     ],
   },
   {
@@ -56,41 +57,40 @@ export const agendaItems = [
       {
         duration: "6h",
         title: "Nairobi Hospital",
-        branch: 'Upperhill',
+        branch: "Upperhill",
         department: "Surgery",
-        startTime: '8:30am',
-        endTime: '12:30pm'
+        startTime: "8:30am",
+        endTime: "12:30pm",
       },
       {
         hour: "9am",
         duration: "1h",
         title: "Medi Clinic",
-        branch: 'Westlands',
+        branch: "Westlands",
         department: "Antinatal",
-        startTime: '8:30am',
-        endTime: '12:30pm'
-      },  
+        startTime: "8:30am",
+        endTime: "12:30pm",
+      },
       {
         hour: "9am",
         duration: "1h",
         title: "Nairobi Hospital",
-        branch: 'Upperhill',
+        branch: "Upperhill",
         department: "Surgery",
-        startTime: '8:30am',
-        endTime: '12:30pm'
+        startTime: "8:30am",
+        endTime: "12:30pm",
       },
       {
         hour: "9am",
-        duration: "1h", 
+        duration: "1h",
         title: "Medi Clinic",
-        branch: 'Westlands',
+        branch: "Westlands",
         department: "Antinatal",
-        startTime: '8:30am',
-        endTime: '12:30pm'
+        startTime: "8:30am",
+        endTime: "12:30pm",
       },
     ],
   },
- 
 ];
 
 export function getMarkedDates() {
@@ -106,3 +106,89 @@ export function getMarkedDates() {
   });
   return marked;
 }
+
+// New mock shaped for UI consumption
+const todayISO = new Date().toISOString().split("T")[0];
+const tomorrowISO = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+
+function simpleId() {
+  return Math.random().toString(36).slice(2, 10);
+}
+
+export const shiftSectionsMock: ShiftSection[] = [
+  {
+    dateISO: todayISO,
+    items: [
+      {
+        id: simpleId(),
+        dateISO: todayISO,
+        title: "Nairobi Hospital",
+        branch: "Upperhill",
+        department: "Surgery",
+        startTime: "8:30am",
+        endTime: "12:30pm",
+        duration: "6h",
+        status: "Ongoing",
+        dayType: "Half Day",
+        shiftMembersCount: 12,
+      },
+      {
+        id: simpleId(),
+        dateISO: todayISO,
+        title: "Medi Clinic",
+        branch: "Westlands",
+        department: "Antenatal",
+        startTime: "10:00am",
+        endTime: "11:00am",
+        duration: "1h",
+        status: "Upcoming",
+        dayType: "Full Day",
+        shiftMembersCount: 8,
+      },
+    ],
+  },
+  {
+    dateISO: tomorrowISO,
+    items: [
+      {
+        id: simpleId(),
+        dateISO: tomorrowISO,
+        title: "Nairobi Hospital",
+        branch: "Upperhill",
+        department: "Surgery",
+        startTime: "8:30am",
+        endTime: "12:30pm",
+        duration: "6h",
+        status: "Upcoming",
+        dayType: "Full Day",
+        shiftMembersCount: 12,
+      },
+      {
+        id: simpleId(),
+        dateISO: tomorrowISO,
+        title: "Medi Clinic",
+        branch: "Westlands",
+        department: "Antenatal",
+        startTime: "2:00pm",
+        endTime: "5:00pm",
+        duration: "3h",
+        status: "Upcoming",
+        dayType: "Half Day",
+        shiftMembersCount: 6,
+      },
+      {
+        id: simpleId(),
+        dateISO: tomorrowISO,
+        title: "Nairobi Hospital",
+        branch: "Upperhill",
+        department: "Surgery",
+        startTime: "6:00pm",
+        endTime: "10:00pm",
+        duration: "4h",
+        status: "Upcoming",
+        dayType: "Full Day",
+        shiftMembersCount: 9,
+      },
+    ],
+  },
+];

@@ -140,7 +140,7 @@ export function HeaderSubtitle({
 }) {
   return (
     <Text
-      className={clsx("text-white/90 text-[12px] mt-1", className)}
+      className={clsx("text-white ", className)}
       accessibilityLabel={typeof children === "string" ? children : undefined}
     >
       {children}

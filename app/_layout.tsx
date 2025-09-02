@@ -1,9 +1,11 @@
+import DrawerContent from "@/components/home/drawer-content";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "expo-dev-client";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { Drawer } from "expo-router/drawer";
 import { StatusBar } from "expo-status-bar";
 import React from "react";
 import { Text as RNText } from "react-native";
@@ -34,20 +36,36 @@ RNText.render = function (...args: any[]) {
 const Screens = () => {
   const { isLoggedIn } = useAuth();
 
+  if (isLoggedIn) {
+    return (
+      <Drawer
+        screenOptions={{ headerShown: false }}
+        drawerContent={(props) => <DrawerContent {...props} />}
+      >
+        <Drawer.Screen
+          name="(tabs)"
+          options={{ drawerItemStyle: { height: 0 } }}
+        />
+        <Drawer.Screen
+          name="(profile)"
+          options={{ drawerItemStyle: { height: 0 } }}
+        />
+        <Drawer.Screen
+          name="(onboarding)"
+          options={{ drawerItemStyle: { height: 0 } }}
+        />
+        <Drawer.Screen
+          name="index"
+          options={{ drawerItemStyle: { height: 0 } }}
+        />
+      </Drawer>
+    );
+  }
+
   return (
-    <Stack>
-      <Stack.Protected guard={isLoggedIn}>
-        <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
-
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="(profile)" options={{ headerShown: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={!isLoggedIn}>
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-      </Stack.Protected>
-
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(auth)" />
+      <Stack.Screen name="index" />
       <Stack.Screen name="+not-found" />
     </Stack>
   );
