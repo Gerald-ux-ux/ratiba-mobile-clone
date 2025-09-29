@@ -47,7 +47,7 @@ export default function PrivacySecurity() {
         {items.map((item, index) => (
           <TouchableOpacity
             key={index}
-            onPress={() => router.push(item.route as string)}
+            onPress={() => router.push(item.route as any)}
             className={`flex-row justify-between items-center py-4 ${
               item.isDestructive ? "mt-8" : "border-b border-gray-200"
             }`}

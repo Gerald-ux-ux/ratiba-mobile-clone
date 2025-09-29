@@ -1,4 +1,4 @@
-import DrawerContent from "@/components/home/drawer-content";
+import DrawerContent from "@/components/common/drawer-content";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -56,6 +56,10 @@ const Screens = () => {
         />
         <Drawer.Screen
           name="index"
+          options={{ drawerItemStyle: { height: 0 } }}
+        />
+        <Drawer.Screen
+          name="(shifts)"
           options={{ drawerItemStyle: { height: 0 } }}
         />
       </Drawer>

@@ -22,3 +22,10 @@ export type ShiftSection = {
 };
 
 export type ShiftsResponse = ShiftSection[];
+
+export interface ShiftMember {
+  id: string;
+  name: string;
+  role: string;
+  profileImage?: string;
+}

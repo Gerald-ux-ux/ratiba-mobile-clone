@@ -20,17 +20,22 @@ module.exports = {
           secondary: "#16ACA1",
 
           light: "#CBCBCB",
+
           foreground: "#FFFFFF",
           text: "#666666",
+        },
+        tertiary: {
+          DEFAULT: "#DEF3F2",
         },
         accent: {
           DEFAULT: "#FF9100", // orange for links
           foreground: "#FFFFFF",
         },
+
+        border: "#E0E0E0", // light gray for borders
         background: "#FFFFFF", // white background
         foreground: "#222222", // dark gray/black text
         input: "#E0E0E0", // light gray for input borders
-        border: "#E0E0E0", // light gray for borders
         muted: "#BDBDBD", // gray for disabled buttons
         surface: "#F7F9FA", // very light gray background
         "secondary-text": "#6B7280", // muted gray for secondary text

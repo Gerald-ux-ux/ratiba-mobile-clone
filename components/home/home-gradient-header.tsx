@@ -6,22 +6,17 @@ import {
   HeaderTitle,
 } from "@/components/GradientHeader";
 import { useAuth } from "@/context/AuthContext";
-import { DrawerActions } from "@react-navigation/native";
+import { useDrawer } from "@/hooks/useDrawer";
 import { format } from "date-fns";
 import { LinearGradient } from "expo-linear-gradient";
-import { useNavigation } from "expo-router";
 import React from "react";
 import { SafeAreaView, Text, TouchableOpacity, View } from "react-native";
 import { Bars3Icon } from "react-native-heroicons/outline";
 
 const HomeGradientHeader = () => {
-  const navigation = useNavigation();
   const { user } = useAuth();
 
-  const openDrawer = () => {
-    navigation.dispatch(DrawerActions.openDrawer());
-  };
-
+  const { openDrawer } = useDrawer();
   return (
     <LinearGradient
       colors={["#0F7E76", "#107E76", "#C6D47A"]}

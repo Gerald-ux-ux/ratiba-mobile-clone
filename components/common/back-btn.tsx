@@ -6,7 +6,7 @@ import { ChevronLeftIcon } from "react-native-heroicons/outline";
 export default function BackBtn() {
   return (
     <TouchableOpacity onPress={() => router.back()}>
-      <ChevronLeftIcon color="#fff" />
+      <ChevronLeftIcon color="#fff" size={20} />
     </TouchableOpacity>
   );
 }
