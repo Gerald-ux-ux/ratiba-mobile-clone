@@ -15,11 +15,11 @@ import { router } from "expo-router";
 import React from "react";
 import {
   FlatList,
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   ArrowLeftOnRectangleIcon,
   BanknotesIcon,
@@ -92,7 +92,7 @@ export default function Account() {
           />
         </HeaderProfile>
       </GradientHeader>
-      <SafeAreaView className="flex-1 ">
+      <SafeAreaView edges={["bottom"]} className="flex-1 ">
         <FlatList
           data={accountPages}
           keyExtractor={(item) => item.name}

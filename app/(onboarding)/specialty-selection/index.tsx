@@ -6,7 +6,8 @@ import { useIndustryStore } from "@/store/industry";
 import { useOnboardingStore } from "@/store/onboarding";
 import { router } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { FlatList, Pressable, SafeAreaView, View } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { MagnifyingGlassIcon } from "react-native-heroicons/outline";
 
 const SpecialtySelection = () => {
@@ -84,7 +85,7 @@ const SpecialtySelection = () => {
   }));
 
   return (
-    <SafeAreaView className="flex-1  bg-white">
+    <SafeAreaView edges={["top", "bottom"]} className="flex-1  bg-white">
       <View className="flex flex-row justify-between items-center px-4">
         <Text fontWeight="Bold" className="text-xl p-4">
           Add speciality

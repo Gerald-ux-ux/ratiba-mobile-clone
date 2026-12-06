@@ -4,9 +4,11 @@ import axios, {
   type AxiosRequestConfig,
   type AxiosResponse,
 } from "axios";
+import { mockApiRequest, type MockApiMethod } from "@/lib/mocks/api";
 
 //Not yet set
 const BASE_API_URL = process.env.EXPO_PUBLIC_API_URL || "";
+const USE_MOCK_API = process.env.EXPO_PUBLIC_USE_MOCK_API === "true";
 
 const DEFAULT_TIMEOUT = 30000;
 
@@ -70,14 +72,7 @@ export async function GET<T>(
   skipAuth: boolean = false,
   config: AxiosRequestConfig = {}
 ): Promise<ApiResponse<T>> {
-  if (skipAuth) {
-    config.headers = { ...config.headers, skipAuth: true };
-  }
-  const response: AxiosResponse = await api.get(url, config);
-  return {
-    data: response.data,
-    status: response.status,
-  };
+  return request<T>("GET", url, undefined, skipAuth, config);
 }
 
 export async function POST<T>(
@@ -86,14 +81,7 @@ export async function POST<T>(
   skipAuth: boolean = false,
   config: AxiosRequestConfig = {}
 ): Promise<ApiResponse<T>> {
-  if (skipAuth) {
-    config.headers = { ...config.headers, skipAuth: true };
-  }
-  const response: AxiosResponse = await api.post(url, data, config);
-  return {
-    data: response.data,
-    status: response.status,
-  };
+  return request<T>("POST", url, data, skipAuth, config);
 }
 
 export async function PUT<T>(
@@ -102,14 +90,7 @@ export async function PUT<T>(
   skipAuth: boolean = false,
   config: AxiosRequestConfig = {}
 ): Promise<ApiResponse<T>> {
-  if (skipAuth) {
-    config.headers = { ...config.headers, skipAuth: true };
-  }
-  const response: AxiosResponse = await api.put(url, data, config);
-  return {
-    data: response.data,
-    status: response.status,
-  };
+  return request<T>("PUT", url, data, skipAuth, config);
 }
 
 export async function PATCH<T>(
@@ -118,14 +99,7 @@ export async function PATCH<T>(
   skipAuth: boolean = false,
   config: AxiosRequestConfig = {}
 ): Promise<ApiResponse<T>> {
-  if (skipAuth) {
-    config.headers = { ...config.headers, skipAuth: true };
-  }
-  const response: AxiosResponse = await api.patch(url, data, config);
-  return {
-    data: response.data,
-    status: response.status,
-  };
+  return request<T>("PATCH", url, data, skipAuth, config);
 }
 
 export async function DELETE<T>(
@@ -133,10 +107,37 @@ export async function DELETE<T>(
   skipAuth: boolean = false,
   config: AxiosRequestConfig = {}
 ): Promise<ApiResponse<T>> {
-  if (skipAuth) {
-    config.headers = { ...config.headers, skipAuth: true };
+  return request<T>("DELETE", url, undefined, skipAuth, config);
+}
+
+async function request<T>(
+  method: MockApiMethod,
+  url: string,
+  data: unknown,
+  skipAuth: boolean,
+  config: AxiosRequestConfig
+): Promise<ApiResponse<T>> {
+  if (USE_MOCK_API) {
+    const response = await mockApiRequest(method, url, data);
+    return {
+      data: response.data as T,
+      status: response.status,
+    };
   }
-  const response: AxiosResponse = await api.delete(url, config);
+
+  const requestConfig: AxiosRequestConfig = {
+    ...config,
+    method,
+    url,
+  };
+  if (skipAuth) {
+    requestConfig.headers = { ...config.headers, skipAuth: true };
+  }
+  if (data !== undefined) {
+    requestConfig.data = data;
+  }
+
+  const response: AxiosResponse<T> = await api.request<T>(requestConfig);
   return {
     data: response.data,
     status: response.status,

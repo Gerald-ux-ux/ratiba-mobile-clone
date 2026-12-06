@@ -3,7 +3,7 @@ import { POST } from '../apiMethods'
 import { LoginRequest, RegisterRequest, ResetPasswordRequest, VerifyOtpRequest } from './types'
 
 export async function login(item: LoginRequest) {
-  return await POST<AxiosResponse>('/auth/login', item)
+  return await POST<AxiosResponse>('/auth/login', item, true)
 }
 
 export async function register(item: RegisterRequest) {

@@ -10,7 +10,14 @@ import {
 import { ShiftItem } from "@/lib/types/shifts";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRightIcon } from "react-native-heroicons/outline";
 
 export default function Index() {
@@ -25,7 +32,7 @@ export default function Index() {
   }, []);
 
   return (
-    <View className="flex-1 bg-[#F7F9FB] ">
+    <SafeAreaView edges={["bottom"]} className="flex-1 bg-[#F7F9FB] ">
       <HomeGradientHeader />
       <FlatList
         data={today}
@@ -96,6 +103,6 @@ export default function Index() {
           </>
         }
       />
-    </View>
+    </SafeAreaView>
   );
 }

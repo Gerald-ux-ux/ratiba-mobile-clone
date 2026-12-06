@@ -7,25 +7,20 @@ import { Text } from "@/components/nativewindui/Text";
 import { useOnboardingStore } from "@/store/onboarding";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  SafeAreaView,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
 import { MagnifyingGlassIcon } from "react-native-heroicons/outline";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const SubSpecialtySelection = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { specialty_id } = useLocalSearchParams<{ specialty_id: string }>();
   const { data: subSpecialties, isLoading } = useGetSubSpecialties(
-    specialty_id || ""
+    specialty_id || "",
   );
 
   const { formData, updateIndustrySelectionField } = useOnboardingStore();
   const [selectedSubSpecialty, setSelectedSubSpecialty] = useState(
-    formData.industrySelection.subSpecialty.id
+    formData.industrySelection.subSpecialty.id,
   );
 
   // Filter sub-specialties based on search query
@@ -33,7 +28,7 @@ const SubSpecialtySelection = () => {
     if (!subSpecialties) return [];
     if (!searchQuery.trim()) return subSpecialties;
     return subSpecialties.filter((subSpecialty) =>
-      subSpecialty.name.toLowerCase().includes(searchQuery.toLowerCase())
+      subSpecialty.name.toLowerCase().includes(searchQuery.toLowerCase()),
     );
   }, [subSpecialties, searchQuery]);
 
@@ -97,14 +92,17 @@ const SubSpecialtySelection = () => {
 
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 justify-center items-center bg-white">
+      <SafeAreaView
+        edges={["top", "bottom"]}
+        className="flex-1 justify-center items-center bg-white"
+      >
         <ActivityIndicator />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1  bg-white">
+    <SafeAreaView edges={["top", "bottom"]} className="flex-1  bg-white">
       <View className="flex flex-row justify-between items-center px-4">
         <Text fontWeight="Bold" className="text-xl p-4">
           Add Sub-specialty
@@ -149,7 +147,7 @@ const SubSpecialtySelection = () => {
           showsVerticalScrollIndicator={false}
         />
 
-        <View className="mt-6 mb-2 px-2">
+        <View className="mt-8 mb-2 py-8 px-2">
           <Button
             className={`w-full rounded-lg py-4 ${
               selectedSubSpecialty ? "bg-[#179189]" : "bg-gray-300"

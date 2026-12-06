@@ -13,11 +13,12 @@ import { format } from "date-fns";
 import { Link } from "expo-router";
 import React from "react";
 import { View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Bars3Icon } from "react-native-heroicons/outline";
 
 const Onboarding = () => {
   return (
-    <View className="bg-white flex-1 ">
+    <SafeAreaView edges={["bottom"]} className="bg-white flex-1 ">
       <GradientHeader>
         <HeaderRow className="flex  py-6  items-center gap-4">
           <HeaderLeft>
@@ -56,7 +57,7 @@ const Onboarding = () => {
           </Button>
         </Link>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

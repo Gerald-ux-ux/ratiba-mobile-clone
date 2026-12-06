@@ -11,13 +11,14 @@ import CloseIcon from "@/components/icons/CloseIcon";
 import ExitModal from "@/components/onboarding/ExitModal";
 import BasicDetailsForm from "@/components/onboarding/basic-details-form";
 import React, { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const PersonalDetails = () => {
   const [isExitModalOpen, setIsExitModalOpen] = useState(false);
 
   return (
-    <View className="flex-1 bg-white">
+    <SafeAreaView edges={["bottom"]} className="flex-1 bg-white">
       <GradientHeader className="">
         <HeaderRow className="py-6">
           <HeaderCenter className="px-4">
@@ -45,7 +46,7 @@ const PersonalDetails = () => {
       )}
 
       <BasicDetailsForm />
-    </View>
+    </SafeAreaView>
   );
 };
 

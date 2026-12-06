@@ -10,7 +10,8 @@ import { useDrawer } from "@/hooks/useDrawer";
 import { format } from "date-fns";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { SafeAreaView, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Bars3Icon } from "react-native-heroicons/outline";
 
 const HomeGradientHeader = () => {
@@ -39,8 +40,8 @@ const HomeGradientHeader = () => {
         end={{ x: 0.6, y: 0.6 }}
         className="absolute inset-0"
       />
-      <SafeAreaView className="">
-        <View className=" ios:mt-4 flex gap-8">
+      <SafeAreaView edges={["top"]}>
+        <View className="flex gap-8">
           <HeaderRow className=" items-center flex gap-4 ">
             <HeaderLeft className="">
               <TouchableOpacity onPress={openDrawer}>

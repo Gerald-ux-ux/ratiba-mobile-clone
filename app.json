@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "bundleIdentifier": "com.ratibamobileapp",
       "supportsTablet": true
     },
     "android": {
@@ -72,7 +73,14 @@
             ]
           },
           "ios": {
-            "fonts": ["./assets/fonts/Lexend-Regular.ttf", "./assets/fonts/Lexend-Medium.ttf", "./assets/fonts/Lexend-SemiBold.ttf", "./assets/fonts/Lexend-Bold.ttf", "./assets/fonts/Lexend-ExtraBold.ttf", "./assets/fonts/Lexend-Black.ttf"]
+            "fonts": [
+              "./assets/fonts/Lexend-Regular.ttf",
+              "./assets/fonts/Lexend-Medium.ttf",
+              "./assets/fonts/Lexend-SemiBold.ttf",
+              "./assets/fonts/Lexend-Bold.ttf",
+              "./assets/fonts/Lexend-ExtraBold.ttf",
+              "./assets/fonts/Lexend-Black.ttf"
+            ]
           }
         }
       ]

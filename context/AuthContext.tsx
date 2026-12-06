@@ -1,13 +1,16 @@
 import { GET } from "@/actions/apiMethods";
 import { login, register } from "@/actions/auth/actions";
 import { LoginUserData, RegisterRequest } from "@/actions/auth/types";
+import type { Industry } from "@/actions/onboarding/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import React, {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { useNotifications } from "react-native-notificated";
@@ -16,6 +19,8 @@ type AuthContextProps = {
   user: LoginUserData | null;
   userId: string | null;
   isLoading: boolean;
+  navigationTarget: "/(auth)/login" | "/(tabs)" | "/(onboarding)/welcome" | null;
+  clearNavigationTarget: () => void;
   doLogin: (email: string, password: string) => Promise<void>;
   doLogout: () => void;
   doRegister: (item: RegisterRequest) => Promise<void>;
@@ -40,54 +45,117 @@ export const useAuth = () => {
 const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [user, setUser] = useState<LoginUserData | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [navigationTarget, setNavigationTarget] =
+    useState<AuthContextProps["navigationTarget"]>(null);
   const { notify } = useNotifications();
+  const authRestoreStarted = useRef(false);
+  const clearNavigationTarget = useCallback(
+    () => setNavigationTarget(null),
+    []
+  );
 
   useEffect(() => {
-    const loadAuthData = async () => {
-      const token = await AsyncStorage.getItem("access_token");
-      setAccessToken(token);
-      const storedUser = await AsyncStorage.getItem("user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      }
-      const storedUserId = await AsyncStorage.getItem("user_id");
-      if (storedUserId) {
-        setUserId(storedUserId);
+    if (authRestoreStarted.current) return;
+    authRestoreStarted.current = true;
+
+    const restoreAuthDataOnBoot = async () => {
+      try {
+        const [token, storedUser, storedUserId] = await Promise.all([
+          AsyncStorage.getItem("access_token"),
+          AsyncStorage.getItem("user"),
+          AsyncStorage.getItem("user_id"),
+        ]);
+
+        if (token) {
+          setAccessToken(token);
+          setUser(storedUser ? (JSON.parse(storedUser) as LoginUserData) : null);
+          setUserId(storedUserId);
+          setNavigationTarget("/(tabs)");
+        } else {
+          await AsyncStorage.multiRemove(["user", "user_id"]);
+          setAccessToken(null);
+          setUser(null);
+          setUserId(null);
+          setNavigationTarget("/(auth)/login");
+        }
+      } catch (error) {
+        console.error("Failed to restore auth data on app startup", error);
+        try {
+          await AsyncStorage.multiRemove(["access_token", "user", "user_id"]);
+        } catch (storageError) {
+          console.error("Failed to clear invalid stored auth data", storageError);
+        }
+        setAccessToken(null);
+        setUser(null);
+        setUserId(null);
+        setNavigationTarget("/(auth)/login");
+        notify("error", {
+          params: {
+            title: "Unable to restore your session",
+            description: "Please sign in again.",
+          },
+        });
+      } finally {
+        setIsLoading(false);
       }
     };
-    loadAuthData();
-  }, []);
 
-  const fetchAndStoreUserId = async () => {
-    try {
-      const response = await GET<{ user_id: string }>("/auth/me/user-id");
-      if (response.data) {
-        await AsyncStorage.setItem("user_id", response.data.user_id);
-        setUserId(response.data.user_id);
-      }
-    } catch (e) {
-      console.error("Failed to fetch and store user ID", e);
-      // Handle error appropriately
+    void restoreAuthDataOnBoot();
+  }, [notify]);
+
+  const fetchUserId = async (): Promise<string> => {
+    const response = await GET<{ user_id: string }>("/auth/me/user-id");
+    const id = response.data?.user_id;
+    if (!id) {
+      throw new Error("The login response did not include a user ID.");
     }
+    return id;
   };
 
   const doLogin = async (email: string, password: string) => {
     setIsLoading(true);
     try {
       const response = await login({ email, password });
-      console.log("response", response.data);
-      if (response.status === 200) {
-        const d = response.data.data as unknown as LoginUserData;
-        await AsyncStorage.setItem("access_token", d.access_token);
-        await AsyncStorage.setItem("user", JSON.stringify(d));
-        setAccessToken(d.access_token);
-        setUser(d);
-        await fetchAndStoreUserId(); // Fetch and store user ID after login
+      if (response.status !== 200) {
+        throw new Error("The login request was unsuccessful.");
       }
+
+      const d = response.data.data as unknown as LoginUserData;
+      if (!d.access_token) {
+        throw new Error("The login response did not include an access token.");
+      }
+
+      let loggedInUserId: string;
+      let hasCompletedOnboarding: boolean;
+      try {
+        await AsyncStorage.setItem("access_token", d.access_token);
+        loggedInUserId = await fetchUserId();
+        const industriesResponse = await GET<Industry[]>(
+          `/industry/user-industries/${loggedInUserId}`,
+          true
+        );
+        hasCompletedOnboarding =
+          Array.isArray(industriesResponse.data) &&
+          industriesResponse.data.length > 0;
+
+        await AsyncStorage.setItem("user", JSON.stringify(d));
+        await AsyncStorage.setItem("user_id", loggedInUserId);
+      } catch (error) {
+        await AsyncStorage.removeItem("access_token");
+        await AsyncStorage.removeItem("user");
+        await AsyncStorage.removeItem("user_id");
+        throw error;
+      }
+
+      setAccessToken(d.access_token);
+      setUser(d);
+      setUserId(loggedInUserId);
+      setNavigationTarget(
+        hasCompletedOnboarding ? "/(tabs)" : "/(onboarding)/welcome"
+      );
     } catch (error) {
-      // setError(error.message);
       notify("error", {
         params: {
           title: "Login failed",
@@ -108,8 +176,7 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     setAccessToken(null);
     setUser(null);
     setUserId(null);
-
-    router.replace("/(auth)/login");
+    setNavigationTarget("/(auth)/login");
   };
 
   const doRegister = async (item: RegisterRequest) => {
@@ -151,6 +218,8 @@ const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
         user,
         userId,
         isLoading,
+        navigationTarget,
+        clearNavigationTarget,
         doLogin,
         doLogout,
         doRegister,

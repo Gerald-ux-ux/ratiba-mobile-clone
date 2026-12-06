@@ -11,6 +11,7 @@ import { useOnboardingStore } from "@/store/onboarding";
 import { router } from "expo-router";
 import React from "react";
 import { ScrollView, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   BriefcaseIcon,
   CalendarIcon,
@@ -88,7 +89,7 @@ const OnboardingComplete = () => {
   ].filter((item) => item.show);
 
   return (
-    <View className="flex-1 bg-white">
+    <SafeAreaView edges={["bottom"]} className="flex-1 bg-white">
       <GradientHeader>
         <HeaderRow className="py-6">
           <HeaderCenter className="px-4">
@@ -147,7 +148,7 @@ const OnboardingComplete = () => {
           </CustomBtn>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

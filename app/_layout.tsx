@@ -4,11 +4,12 @@ import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "expo-dev-client";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { Drawer } from "expo-router/drawer";
 import { StatusBar } from "expo-status-bar";
-import React from "react";
+import React, { useEffect } from "react";
 import { Text as RNText } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { createNotifications } from "react-native-notificated";
 import "react-native-reanimated";
@@ -34,7 +35,20 @@ RNText.render = function (...args: any[]) {
 };
 
 const Screens = () => {
-  const { isLoggedIn } = useAuth();
+  const {
+    isLoggedIn,
+    navigationTarget,
+    clearNavigationTarget,
+  } = useAuth();
+
+  useEffect(() => {
+    if (!navigationTarget) return;
+    const targetRequiresAuth = navigationTarget !== "/(auth)/login";
+    if (targetRequiresAuth !== isLoggedIn) return;
+
+    router.replace(navigationTarget);
+    clearNavigationTarget();
+  }, [clearNavigationTarget, isLoggedIn, navigationTarget]);
 
   if (isLoggedIn) {
     return (
@@ -55,10 +69,6 @@ const Screens = () => {
           options={{ drawerItemStyle: { height: 0 } }}
         />
         <Drawer.Screen
-          name="index"
-          options={{ drawerItemStyle: { height: 0 } }}
-        />
-        <Drawer.Screen
           name="(shifts)"
           options={{ drawerItemStyle: { height: 0 } }}
         />
@@ -69,7 +79,6 @@ const Screens = () => {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(auth)" />
-      <Stack.Screen name="index" />
       <Stack.Screen name="+not-found" />
     </Stack>
   );
@@ -101,7 +110,7 @@ export default function RootLayout() {
   const queryClient = new QueryClient();
 
   return (
-    <>
+    <SafeAreaProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <BottomSheetModalProvider>
           <NotificationsProvider>
@@ -119,6 +128,6 @@ export default function RootLayout() {
           </NotificationsProvider>
         </BottomSheetModalProvider>
       </GestureHandlerRootView>
-    </>
+    </SafeAreaProvider>
   );
 }

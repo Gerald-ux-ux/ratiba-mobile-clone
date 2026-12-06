@@ -4,11 +4,11 @@ import { LinearGradient } from "expo-linear-gradient";
 import { ReactNode } from "react";
 import {
   AccessibilityRole,
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // Main GradientHeader component
 export function GradientHeader({
@@ -32,9 +32,7 @@ export function GradientHeader({
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel}
     >
-      <SafeAreaView
-        className={clsx(className ? className : "ios:mt-18 android:mt-8")}
-      >
+      <SafeAreaView edges={["top"]} className={className}>
         {children}
       </SafeAreaView>
     </LinearGradient>

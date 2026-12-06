@@ -1,50 +1,25 @@
-# Welcome to your Expo app 👋
+# Ratiba Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ratiba is a mobile prototype for healthcare shift visibility and workforce coordination. It brings a clinician's schedule, professional onboarding, and account tools into one app. The demo focuses on helping staff see when and where they are working, review shift details, and explore shift-change workflows.
 
-## Get started
+## What the demo includes
 
-1. Install dependencies
+- Sign up and sign in screens
+- First-login onboarding for personal and professional details
+- A home dashboard with today's and tomorrow's sample shifts
+- Shift details, colleague lists, and drop/swap interface flows
+- Account, profile, records, documents, timesheet, and earnings screens
 
-   ```bash
-   npm install
-   ```
+This is a frontend prototype. API responses and much of the displayed content are mocked or static; actions such as booking and check-in are not connected to a live scheduling backend.
 
-2. Start the app
+## Run locally
 
-   ```bash
-   npx expo start
-   ```
+1. Install dependencies with `npm install`.
+2. Set `EXPO_PUBLIC_USE_MOCK_API=true` in `.env` (see [.env.example](./.env.example)).
+3. Start Expo with `npx expo start` and open the project in your configured Expo runtime.
 
-In the output, you'll find options to open the app in a
+In mock mode, sign in with any valid email and a password of at least four characters. A profile that has not completed onboarding is sent through the onboarding flow; a saved session returns to Home on app restart.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Interview demo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See the [Ratiba interview demo guide](./docs/ratiba-interview-demo-guide.md) for a product overview, a click-by-click walkthrough, demo credentials guidance, and notes on mocked functionality.

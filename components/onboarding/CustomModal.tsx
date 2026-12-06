@@ -4,9 +4,9 @@ import {
   ActivityIndicator,
   Modal,
   Pressable,
-  SafeAreaView,
   View,
 } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import CloseIcon from '../icons/CloseIcon'
 
 type Props = {
@@ -32,7 +32,7 @@ const CustomModal = ({
       onRequestClose={onClose}
       className=" bg-white"
     >
-      <SafeAreaView className="flex-1 bg-white p-4">
+      <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white p-4">
         {isLoading ? (
           <ActivityIndicator
             className="flex justify-center items-center h-full"
